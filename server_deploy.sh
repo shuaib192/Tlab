@@ -43,10 +43,12 @@ php artisan cache:clear
 php artisan route:clear
 
 echo ">>> Fixing storage link..."
-if [ -L public/storage ]; then
-    rm public/storage
+# Keep a link that works: on teehive.org it points to the uploads folder of the
+# old tlab.edfrica.org site, and replacing it would hide every uploaded picture.
+if [ ! -e public/storage ]; then
+    rm -f public/storage
+    php artisan storage:link
 fi
-php artisan storage:link
 
 echo ">>> Optimizing for production..."
 php artisan optimize

@@ -5,7 +5,7 @@ USER="dadeggbt"
 HOST="199.188.201.180"
 PORT="21098"
 KEY="/Users/bigdaddy/.ssh/namecheap_migration_key"
-TARGET="~/tlab.edfrica.org"
+TARGET="~/teehive.org"
 
 echo ">>> Syncing CODE files to Namecheap..."
 rsync -avz -e "ssh -o StrictHostKeyChecking=no -i $KEY -p $PORT" \
@@ -23,6 +23,7 @@ rsync -avz -e "ssh -o StrictHostKeyChecking=no -i $KEY -p $PORT" \
   --include='public/.htaccess' \
   --include='public/build/***' \
   --include='public/css/***' \
+  --include='public/fonts/***' \
   --include='public/js/***' \
   --include='public/images/***' \
   --include='composer.json' \

@@ -1,3 +1,5 @@
+{{-- Only programmes that are switched on in the admin panel appear in the menu. --}}
+@php($navPrograms = \App\Models\Program::active()->get(['name', 'slug']))
 {{-- FLOATING PREMIUM NAVBAR --}}
 <div class="fixed top-5 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
     <nav class="backdrop-blur-xl bg-ink/80 border border-white/10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-300">
@@ -30,14 +32,14 @@
                             <a href="{{ route('club.detail', 'art-craft') }}" class="block px-4 py-3 text-xs font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-all">Art &amp; Craft</a>
                             <a href="{{ route('club.detail', 'leadership') }}" class="block px-4 py-3 text-xs font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-all">Leadership Club</a>
                             <div class="border-t border-white/10 my-1"></div>
+                            @if($navPrograms->isNotEmpty())
                             <div class="px-4 pt-2 text-[0.62rem] font-black text-primary uppercase tracking-[0.16em]">STEAM Growth Lines</div>
-                            <a href="{{ route('programs.show', 'science') }}" class="block px-4 py-3 text-xs font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-all">Science Lab</a>
-                            <a href="{{ route('programs.show', 'technology') }}" class="block px-4 py-3 text-xs font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-all">Tech Grid</a>
-                            <a href="{{ route('programs.show', 'engineering') }}" class="block px-4 py-3 text-xs font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-all">Engineering</a>
-                            <a href="{{ route('programs.show', 'arts') }}" class="block px-4 py-3 text-xs font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-all">Arts Collective</a>
-                            <a href="{{ route('programs.show', 'mathematics') }}" class="block px-4 py-3 text-xs font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-all">Math Decoder</a>
+                            @foreach($navPrograms as $navProgram)
+                            <a href="{{ route('programs.show', $navProgram->slug) }}" class="block px-4 py-3 text-xs font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-all">{{ $navProgram->name }}</a>
+                            @endforeach
                             <div class="border-t border-white/10 my-1"></div>
                             <a href="{{ route('programs') }}" class="block px-4 py-2.5 text-[0.7rem] font-black text-mint hover:text-white hover:bg-mint/20 rounded-xl transition-all text-center">View Growth Line Map</a>
+                            @endif
                             <a href="{{ route('clubs') }}" class="block px-4 py-2.5 text-[0.7rem] font-black text-primary hover:text-white hover:bg-primary/20 rounded-xl transition-all text-center">All Programmes</a>
                         </div>
                     </div>
@@ -100,13 +102,13 @@
                             <a href="{{ route('club.detail', 'brain-club') }}" class="block py-2 text-xs font-bold text-white/70 hover:text-white">Brain Club</a>
                             <a href="{{ route('club.detail', 'art-craft') }}" class="block py-2 text-xs font-bold text-white/70 hover:text-white">Art &amp; Craft</a>
                             <a href="{{ route('club.detail', 'leadership') }}" class="block py-2 text-xs font-bold text-white/70 hover:text-white">Leadership Club</a>
+                            @if($navPrograms->isNotEmpty())
                             <div class="pt-2 text-[0.62rem] font-black text-primary uppercase tracking-[0.16em]">STEAM Growth Lines</div>
-                            <a href="{{ route('programs.show', 'science') }}" class="block py-2 text-xs font-bold text-white/70 hover:text-white">Science Lab</a>
-                            <a href="{{ route('programs.show', 'technology') }}" class="block py-2 text-xs font-bold text-white/70 hover:text-white">Tech Grid</a>
-                            <a href="{{ route('programs.show', 'engineering') }}" class="block py-2 text-xs font-bold text-white/70 hover:text-white">Engineering</a>
-                            <a href="{{ route('programs.show', 'arts') }}" class="block py-2 text-xs font-bold text-white/70 hover:text-white">Arts Collective</a>
-                            <a href="{{ route('programs.show', 'mathematics') }}" class="block py-2 text-xs font-bold text-white/70 hover:text-white">Math Decoder</a>
+                            @foreach($navPrograms as $navProgram)
+                            <a href="{{ route('programs.show', $navProgram->slug) }}" class="block py-2 text-xs font-bold text-white/70 hover:text-white">{{ $navProgram->name }}</a>
+                            @endforeach
                             <a href="{{ route('programs') }}" class="block py-2.5 mt-1 text-center rounded-lg text-[0.7rem] font-black text-mint hover:bg-mint/10">View Growth Line Map</a>
+                            @endif
                             <a href="{{ route('clubs') }}" class="block py-2.5 text-center rounded-lg text-[0.7rem] font-black text-primary hover:bg-primary/10">All Programmes</a>
                         </div>
                     </div>
