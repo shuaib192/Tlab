@@ -43,8 +43,7 @@ php artisan cache:clear
 php artisan route:clear
 
 echo ">>> Fixing storage link..."
-# Keep a link that works: on teehive.org it points to the uploads folder of the
-# old tlab.edfrica.org site, and replacing it would hide every uploaded picture.
+# Keep a link that already works, so a deploy can never hide uploaded pictures.
 if [ ! -e public/storage ]; then
     rm -f public/storage
     php artisan storage:link
