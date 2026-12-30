@@ -7,48 +7,48 @@
     @include('partials.analytics')
     <title>@yield('title', 'Dashboard') — Teacher Portal</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/manrope.css">
 
     <link rel="preload" href="/css/tlab.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/css/tlab.css"></noscript>
     <style>
         html {
-            --c-ink: 23 24 28;
-            --c-cream: 23 24 28;
-            --c-mint: 5 150 105;
-            --c-primary: 79 70 229;
+            --c-ink: 22 18 75;
+            --c-cream: 22 18 75;
+            --c-mint: 0 114 109;
+            --c-primary: 0 114 109;
             --c-gold: 217 119 6;
             --c-amber: 217 119 6;
             --c-coral: 220 38 38;
             --c-terra: 220 38 38;
             --c-violet: 124 58 237;
-            --c-accent: 79 70 229;
+            --c-accent: 22 18 75;
             --c-sky: 2 132 199;
             --c-panel: 246 247 249;
             --c-surface: 255 255 255;
-            --font-sans: 'Outfit', sans-serif;
-            --font-display: 'Syne', sans-serif;
+            --font-sans: 'Manrope', sans-serif;
+            --font-display: 'Manrope', sans-serif;
         }
     </style>
 
     <style>
-        body { background:#F6F7F9; color:#17181C; font-family:'Outfit',sans-serif; }
+        body { background:#F6F7F9; color:#17181C; font-family:'Manrope',sans-serif; }
         .sidebar { width:256px; min-height:100vh; background:#FFFFFF; border-right:1px solid #EAECF1; flex-shrink:0; }
         .sidebar-link { display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:10px; font-weight:600; font-size:0.875rem; color:#5B6472; transition:all 0.15s; }
         .sidebar-link:hover { color:#17181C; background:#F4F5F8; }
-        .sidebar-link.active { color:#4F46E5; background:#EEF2FF; border-left:3px solid #4F46E5; }
+        .sidebar-link.active { color:#00726D; background:#E0F4F2; border-left:3px solid #00726D; }
         .sidebar-section { font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#A0A8B3; padding:16px 14px 6px; }
         .glass { background:rgba(255,255,255,0.7); border:1px solid #EAECF1; }
         .card { background:#FFFFFF; border:1px solid #E4E7EC; border-radius:16px; box-shadow:0 1px 2px rgba(16,24,40,0.04),0 1px 3px rgba(16,24,40,0.05); }
-        .btn-primary { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.875rem; color:#fff; background:#4F46E5; box-shadow:0 1px 2px rgba(79,70,229,0.25); transition:all 0.15s; }
-        .btn-primary:hover { background:#4338CA; }
+        .btn-primary { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.875rem; color:#fff; background:#00726D; box-shadow:0 1px 2px rgba(79,70,229,0.25); transition:all 0.15s; }
+        .btn-primary:hover { background:#005B57; }
         .btn-secondary { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.875rem; color:#3F4650; background:#FFFFFF; border:1px solid #D9DDE7; transition:all 0.15s; }
         .btn-secondary:hover { color:#17181C; background:#F4F5F8; }
         .btn-danger { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:8px; font-weight:600; font-size:0.8rem; color:#DC2626; background:rgba(220,38,38,0.08); border:1px solid rgba(220,38,38,0.2); transition:all 0.15s; }
         .btn-danger:hover { background:rgba(220,38,38,0.14); }
         .btn-sm { padding:6px 14px; font-size:0.8rem; }
         .input { width:100%; padding:12px 16px; border-radius:10px; background:#FFFFFF; border:1px solid #D9DDE7; color:#17181C; font-size:0.875rem; transition:all 0.15s; outline:none; }
-        .input:focus { border-color:#4F46E5; box-shadow:0 0 0 3px rgba(79,70,229,0.12); }
+        .input:focus { border-color:#00726D; box-shadow:0 0 0 3px rgba(79,70,229,0.12); }
         .input::placeholder { color:#A0A8B3; }
         .label { display:block; font-size:0.8rem; font-weight:700; color:#5B6472; margin-bottom:6px; }
         .badge { display:inline-flex; padding:3px 10px; border-radius:999px; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
@@ -90,7 +90,7 @@
     <aside id="sidebar" class="fixed lg:relative z-40 sidebar flex flex-col">
         <div class="px-5 py-6 border-b border-cream/10">
             <div class="flex items-center gap-3">
-                <img src="/images/tlab-logo-black.png" alt="TLab" class="h-7 w-auto">
+                <img src="/images/teehive-logo-navy.png" alt="Teehive" class="h-6 w-auto">
             </div>
         </div>
 

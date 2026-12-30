@@ -8,11 +8,11 @@
     .landing-nav { background: rgba(255,255,255,.92); backdrop-filter: blur(10px); }
     .landing-hero { background: linear-gradient(180deg,#F8FAF5 0%,#FFFFFF 100%); }
     .landing-card { transition: transform .2s ease, box-shadow .2s ease; }
-    .landing-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(5,46,22,.25); }
+    .landing-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(22,18,75,.25); }
     .landing-chip { border:1px solid #E7E5E4; background:#FAFAF9; color:#57534E; }
-    .landing-cta { background:#0DAA9C; color:#fff; }
-    .landing-cta:hover { background:#0A7A6E; }
-    .landing-outline { border:1.5px solid #0DAA9C; color:#0A7A6E; }
+    .landing-cta { background:#019F98; color:#fff; }
+    .landing-cta:hover { background:#00726D; }
+    .landing-outline { border:1.5px solid #019F98; color:#00726D; }
     .landing-outline:hover { background:#F0FBFA; }
 </style>
 @endpush
@@ -23,7 +23,7 @@
     <nav class="landing-nav sticky top-0 z-50 border-b border-gray-100">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-2">
-                <img src="/images/tlab-logo-black.png" alt="TLab" class="h-8 w-auto">
+                <img src="/images/teehive-logo-navy.png" alt="Teehive" class="h-6 w-auto">
             </a>
             <div class="flex items-center gap-6">
                 <a href="#programmes" class="hidden sm:block text-sm font-bold text-muted hover:text-ink">Programmes</a>
@@ -36,11 +36,11 @@
 
     <section class="landing-hero">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 text-center">
-            <span class="inline-block text-xs font-bold uppercase tracking-widest text-green-700 bg-green-50 border border-green-200 rounded-full px-4 py-1.5 mb-6">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-primary bg-teal-50 border border-teal-200 rounded-full px-4 py-1.5 mb-6">
                 In-Person and Online · Ages 5–17
             </span>
             <h1 class="font-black text-4xl sm:text-5xl lg:text-6xl leading-tight max-w-3xl mx-auto">
-                Practical Skills for <span class="text-green-600">Future-Ready</span> Children
+                Practical Skills for <span class="text-primary">Future-Ready</span> Children
             </h1>
             <p class="max-w-2xl mx-auto mt-6 text-lg text-muted">
                 Give your child practical skills in coding, Python, digital design, reading, and writing through live classes — at our centre or online.
@@ -68,34 +68,34 @@
 
             <div class="grid md:grid-cols-3 gap-6">
                 <div class="landing-card bg-white rounded-3xl border border-gray-200 p-8">
-                    <span class="inline-block font-black text-sm text-green-700 bg-green-50 rounded-lg px-3 py-1.5 mb-4">Ages 5–7</span>
+                    <span class="inline-block font-black text-sm text-primary bg-teal-50 rounded-lg px-3 py-1.5 mb-4">Ages 5–7</span>
                     <h3 class="font-black text-xl mb-4">Early Explorers</h3>
                     <ul class="space-y-3 text-sm text-muted">
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Coding Foundations with ScratchJr</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Digital Creativity</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Reading Foundations</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Coding Foundations with ScratchJr</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Digital Creativity</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Reading Foundations</li>
                     </ul>
                 </div>
                 <div class="landing-card bg-white rounded-3xl border border-gray-200 p-8">
-                    <span class="inline-block font-black text-sm text-green-700 bg-green-50 rounded-lg px-3 py-1.5 mb-4">Ages 8–11</span>
+                    <span class="inline-block font-black text-sm text-primary bg-teal-50 rounded-lg px-3 py-1.5 mb-4">Ages 8–11</span>
                     <h3 class="font-black text-xl mb-4">Young Builders</h3>
                     <ul class="space-y-3 text-sm text-muted">
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Scratch Programming</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Python Foundations</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Digital Design with Canva</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Creative Writing</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Reading Development</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Scratch Programming</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Python Foundations</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Digital Design with Canva</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Creative Writing</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Reading Development</li>
                     </ul>
                 </div>
                 <div class="landing-card bg-white rounded-3xl border border-gray-200 p-8">
-                    <span class="inline-block font-black text-sm text-green-700 bg-green-50 rounded-lg px-3 py-1.5 mb-4">Ages 12–17</span>
+                    <span class="inline-block font-black text-sm text-primary bg-teal-50 rounded-lg px-3 py-1.5 mb-4">Ages 12–17</span>
                     <h3 class="font-black text-xl mb-4">Teen Innovators</h3>
                     <ul class="space-y-3 text-sm text-muted">
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Python Programming</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>HTML and CSS</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Digital Design</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Writing and Authoring</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Reading Development</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Python Programming</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>HTML and CSS</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Digital Design</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Writing and Authoring</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Reading Development</li>
                     </ul>
                 </div>
             </div>
@@ -117,17 +117,17 @@
             </div>
 
             <div class="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                <div class="landing-card bg-white rounded-3xl border-2 border-green-600 p-8 relative">
-                    <span class="absolute top-5 right-5 text-green-600 font-black text-2xl leading-none" aria-hidden="true">&#10003;</span>
-                    <div class="w-12 h-12 rounded-2xl bg-green-50 text-green-700 grid place-items-center mb-5">
+                <div class="landing-card bg-white rounded-3xl border-2 border-primary p-8 relative">
+                    <span class="absolute top-5 right-5 text-primary font-black text-2xl leading-none" aria-hidden="true">&#10003;</span>
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-primary grid place-items-center mb-5">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     </div>
                     <h3 class="font-black text-xl mb-2">Physical Classes</h3>
                     <p class="text-sm text-muted mb-5">Your child learns in the room with the trainer and a small group of learners.</p>
                     <ul class="space-y-2.5 text-sm text-muted">
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Hands-on guidance in person</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Small group sizes</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Devices available if needed</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Hands-on guidance in person</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Small group sizes</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Devices available if needed</li>
                     </ul>
                 </div>
 
@@ -138,9 +138,9 @@
                     <h3 class="font-black text-xl mb-2">Online Classes</h3>
                     <p class="text-sm text-muted mb-5">Your child joins live from home on a laptop, tablet or smartphone.</p>
                     <ul class="space-y-2.5 text-sm text-muted">
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Live session link sent each week</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Recordings for missed sessions</li>
-                        <li class="flex gap-2.5"><span class="text-green-600 font-black flex-shrink-0">✓</span>Learn at home, no travel</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Live session link sent each week</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Recordings for missed sessions</li>
+                        <li class="flex gap-2.5"><span class="text-primary font-black flex-shrink-0">✓</span>Learn at home, no travel</li>
                     </ul>
                 </div>
             </div>
@@ -151,17 +151,17 @@
         </div>
     </section>
 
-    <section id="details" class="py-20 bg-green-50/50 border-t border-gray-100">
+    <section id="details" class="py-20 bg-teal-50/50 border-t border-gray-100">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
             <div>
                 <h2 class="font-black text-3xl sm:text-4xl">Everything You Need to Know</h2>
                 <ul class="mt-8 space-y-4 text-muted">
-                    <li class="flex gap-3"><span class="text-green-600 font-black flex-shrink-0">✓</span>A 12-week structured programme</li>
-                    <li class="flex gap-3"><span class="text-green-600 font-black flex-shrink-0">✓</span>Live classes every Saturday</li>
-                    <li class="flex gap-3"><span class="text-green-600 font-black flex-shrink-0">✓</span>Choose physical or online</li>
-                    <li class="flex gap-3"><span class="text-green-600 font-black flex-shrink-0">✓</span>One hour of class time weekly</li>
-                    <li class="flex gap-3"><span class="text-green-600 font-black flex-shrink-0">✓</span>Class recordings when your child misses a session</li>
-                    <li class="flex gap-3"><span class="text-green-600 font-black flex-shrink-0">✓</span>Progress report and certificate included</li>
+                    <li class="flex gap-3"><span class="text-primary font-black flex-shrink-0">✓</span>A 12-week structured programme</li>
+                    <li class="flex gap-3"><span class="text-primary font-black flex-shrink-0">✓</span>Live classes every Saturday</li>
+                    <li class="flex gap-3"><span class="text-primary font-black flex-shrink-0">✓</span>Choose physical or online</li>
+                    <li class="flex gap-3"><span class="text-primary font-black flex-shrink-0">✓</span>One hour of class time weekly</li>
+                    <li class="flex gap-3"><span class="text-primary font-black flex-shrink-0">✓</span>Class recordings when your child misses a session</li>
+                    <li class="flex gap-3"><span class="text-primary font-black flex-shrink-0">✓</span>Progress report and certificate included</li>
                 </ul>
                 <p class="mt-6 text-sm font-bold text-amber-700">Classes start 10 October 2026 — places are limited.</p>
             </div>
@@ -192,7 +192,7 @@
                 <a href="{{ route('programme.enrol') }}" class="landing-cta rounded-xl px-8 py-3.5 text-base font-bold">Register and Pay</a>
             </div>
             <p class="mt-6 text-sm text-white/60">
-                Questions? Email us at <a href="mailto:tlabadmin@edfrica.org" class="font-bold underline text-white hover:text-green-300">tlabadmin@edfrica.org</a>
+                Questions? Email us at <a href="mailto:tlabadmin@edfrica.org" class="font-bold underline text-white hover:text-gold">tlabadmin@edfrica.org</a>
             </p>
         </div>
     </section>
@@ -200,8 +200,8 @@
     <footer class="border-t border-gray-100 py-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-2 font-black">
-                <svg class="w-5 h-5" fill="none" stroke="#0DAA9C" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                TLab by Edfrica
+                <svg class="w-5 h-5" fill="none" stroke="#019F98" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                Teehive by Edfrica
             </div>
             <p class="text-xs text-muted">Founded 2026 · Foundational Skills Programme · <a href="mailto:tlabadmin@edfrica.org" class="hover:text-ink">tlabadmin@edfrica.org</a></p>
         </div>

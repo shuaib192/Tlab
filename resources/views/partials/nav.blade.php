@@ -6,8 +6,7 @@
                 
                 {{-- Logo with subtle futuristic hover glow --}}
                 <a href="{{ route('home') }}" class="group relative flex items-center" data-no-transition>
-                    <div class="absolute -inset-1.5 bg-gradient-to-r from-primary to-accent rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-500"></div>
-                    <img src="/images/tlab-logo-white.png" alt="TLab" class="relative h-9 w-auto">
+                    <img src="/images/teehive-logo-teal.png" alt="Teehive" class="relative h-7 w-auto">
                 </a>
 
                 {{-- Interactive Nav Links --}}
@@ -59,14 +58,14 @@
                 {{-- Action Panel --}}
                 <div class="hidden md:flex items-center gap-5">
                     @auth
-                        <a href="{{ route('parent.dashboard') }}" class="relative inline-flex items-center justify-center p-0.5 mb-2 mr-2 overflow-hidden text-xs font-black uppercase tracking-wider text-white rounded-xl group bg-gradient-to-br from-primary to-accent group-hover:from-primary group-hover:to-accent hover:text-white focus:ring-4 focus:outline-none focus:ring-green-800">
+                        <a href="{{ route('parent.dashboard') }}" class="relative inline-flex items-center justify-center p-0.5 mb-2 mr-2 overflow-hidden text-xs font-black uppercase tracking-wider text-white rounded-xl group bg-gradient-to-br from-primary to-accent group-hover:from-primary group-hover:to-accent hover:text-white focus:ring-4 focus:outline-none focus:ring-primary">
                             <span class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-ink rounded-xl group-hover:bg-opacity-0">
                                 Dashboard
                             </span>
                         </a>
                     @else
                         <a href="{{ route('login') }}" class="text-xs font-black uppercase tracking-wider text-white/70 hover:text-white transition-colors duration-300">Login</a>
-                        <a href="{{ route('register') }}" class="relative px-6 py-3 overflow-hidden text-xs font-black uppercase tracking-wider text-white bg-primary rounded-xl transition-all duration-300 hover:bg-primary/90 hover:shadow-[0_0_20px_rgba(13,170,156,0.4)]">
+                        <a href="{{ route('register') }}" class="relative px-6 py-3 overflow-hidden text-xs font-black uppercase tracking-wider text-white bg-primary rounded-xl transition-all duration-300 hover:bg-primary/90 hover:shadow-[0_0_20px_rgba(1,159,152,0.4)]">
                             Enrol Now
                         </a>
                     @endauth

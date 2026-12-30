@@ -32,7 +32,7 @@
                         <div class="text-cream/40 text-xs mt-0.5 hidden sm:block">{{ Str::limit($course->description, 60) }}</div>
                     </td>
                     <td class="px-6 py-4 hidden sm:table-cell">
-                        <span class="badge" style="background:{{ $course->club->color_theme ?? '#0DAA9C' }}15; color:{{ $course->club->color_theme ?? '#0DAA9C' }}; border:1px solid {{ $course->club->color_theme ?? '#0DAA9C' }}30">
+                        <span class="badge" style="background:{{ $course->club->color_theme ?? '#019F98' }}15; color:{{ $course->club->color_theme ?? '#019F98' }}; border:1px solid {{ $course->club->color_theme ?? '#019F98' }}30">
                             {{ $course->club->name ?? 'Unassigned' }}
                         </span>
                     </td>

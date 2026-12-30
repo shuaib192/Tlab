@@ -1,6 +1,6 @@
 @extends('layouts.app')
-@section('title', 'STEAM Programs & Growth Lines — TLab')
-@section('description', 'Five evolutionary STEAM disciplines — Science, Technology, Engineering, Arts, Mathematics — engineered as a living Growth Line from ages 3 to 18 at TLab by Edfrica.')
+@section('title', 'STEAM Programs & Growth Lines — Teehive')
+@section('description', 'Five evolutionary STEAM disciplines — Science, Technology, Engineering, Arts, Mathematics — engineered as a living Growth Line from ages 3 to 18 at Teehive by Edfrica.')
 
 @push('styles')
 @include('partials.brand-styles')
@@ -17,7 +17,7 @@
         <div class="max-w-7xl mx-auto">
             <div class="brand-kicker mb-5">STEAM Programs</div>
             <h1 class="brand-title text-[clamp(2.5rem,6vw,4.5rem)] max-w-4xl">
-                Five disciplines.<br>One <span style="color:#0DAA9C">growth line</span>.
+                Five disciplines.<br>One <span style="color:#019F98">growth line</span>.
             </h1>
             <p class="mt-6 text-lg leading-relaxed max-w-3xl" style="color:#5B6B69">
                 Science, Technology, Engineering, Arts and Mathematics — engineered as a single
@@ -45,7 +45,7 @@
                     </div>
 
                     <h2 class="brand-title text-2xl mb-2">{{ $p->name }}</h2>
-                    <p class="text-sm font-bold mb-5" style="color:#0DAA9C">{{ $p->tagline }}</p>
+                    <p class="text-sm font-bold mb-5" style="color:#019F98">{{ $p->tagline }}</p>
 
                     <p class="text-sm leading-relaxed mb-8 flex-1" style="color:#5B6B69">
                         {{ \Illuminate\Support\Str::limit($p->description, 170) }}
@@ -58,7 +58,7 @@
                         </div>
                         <div class="flex gap-1.5">
                             @for($i = 1; $i <= max(5, $p->growthStages->count()); $i++)
-                                <span class="h-2 flex-1 rounded-full" style="background:{{ $i <= $p->growthStages->count() ? '#0DAA9C' : '#E8EFEE' }}"></span>
+                                <span class="h-2 flex-1 rounded-full" style="background:{{ $i <= $p->growthStages->count() ? '#019F98' : '#E8EFEE' }}"></span>
                             @endfor
                         </div>
                     </div>
@@ -70,7 +70,7 @@
                 </div>
 
                 @if($loop->first)
-                <div class="brand-card p-8 flex flex-col justify-center" style="background:#0F201E; border-color:#0F201E;">
+                <div class="brand-card p-8 flex flex-col justify-center" style="background:#16124B; border-color:#16124B;">
                     <div class="text-[.7rem] font-black tracking-[.24em] uppercase mb-4" style="color:#5BEBDB">How it works</div>
                     <h2 class="text-2xl font-black mb-4 text-white leading-tight">A living curriculum that grows with your child.</h2>
                     <p class="text-sm leading-relaxed mb-8" style="color:rgba(255,255,255,.6)">
@@ -78,7 +78,7 @@
                         and nothing repeats — your child moves forward at their own pace, with clear
                         goals at every stage.
                     </p>
-                    <a href="{{ route('contact') }}" class="brand-btn" style="background:#0DAA9C; border-color:#0DAA9C;">Talk to our team</a>
+                    <a href="{{ route('contact') }}" class="brand-btn" style="background:#019F98; border-color:#019F98;">Talk to our team</a>
                 </div>
                 @endif
 
@@ -93,14 +93,14 @@
 
     {{-- ═══ CTA ════════════════════════════════════════════ --}}
     <section class="px-4 sm:px-6 lg:px-8 pb-32">
-        <div class="max-w-4xl mx-auto brand-card p-12 text-center" style="background:#0F201E; border-color:#0F201E;">
+        <div class="max-w-4xl mx-auto brand-card p-12 text-center" style="background:#16124B; border-color:#16124B;">
             <div class="text-[.7rem] font-black tracking-[.24em] uppercase mb-4" style="color:#5BEBDB">Ready to start?</div>
             <h2 class="text-3xl sm:text-4xl font-black text-white mb-8 leading-tight">
                 Find the right programme for your child.
             </h2>
             <div class="flex flex-wrap justify-center gap-4">
                 <a href="{{ route('contact') }}" class="brand-btn soft">Talk to us</a>
-                <a href="{{ route('register') }}" class="brand-btn" style="background:#0DAA9C; border-color:#0DAA9C;">Create an account</a>
+                <a href="{{ route('register') }}" class="brand-btn" style="background:#019F98; border-color:#019F98;">Create an account</a>
             </div>
         </div>
     </section>

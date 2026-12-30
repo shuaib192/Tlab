@@ -1,6 +1,6 @@
 @extends('layouts.app')
-@section('title', $program->name . ' — Growth Line | TLab')
-@section('description', "Track the {{ $program->name }} growth line at TLab — {{ $program->growthStages->count() }} engineered age-band nodes from ages {{ $program->ages }}.")
+@section('title', $program->name . ' — Growth Line | Teehive')
+@section('description', "Track the {{ $program->name }} growth line at Teehive — {{ $program->growthStages->count() }} engineered age-band nodes from ages {{ $program->ages }}.")
 
 @push('styles')
 @include('partials.brand-styles')
@@ -15,7 +15,7 @@
     {{-- ═══ HERO ═══════════════════════════════════════════ --}}
     <header class="pt-40 pb-16 px-4 sm:px-6 lg:px-8">
         <div class="max-w-5xl mx-auto">
-            <a href="{{ route('programs') }}" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest mb-8" style="color:#0A7A6E">
+            <a href="{{ route('programs') }}" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest mb-8" style="color:#00726D">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
                 All programmes
             </a>
@@ -23,7 +23,7 @@
             <span class="brand-chip mb-5">{{ $program->discipline }}</span>
 
             <h1 class="brand-title text-[clamp(2.5rem,7vw,5rem)]">{{ $program->name }}</h1>
-            <p class="text-lg font-bold mt-4" style="color:#0DAA9C">{{ $program->tagline }}</p>
+            <p class="text-lg font-bold mt-4" style="color:#019F98">{{ $program->tagline }}</p>
             <p class="mt-6 text-base sm:text-lg leading-relaxed max-w-3xl" style="color:#5B6B69">{{ $program->description }}</p>
 
             <div class="flex flex-wrap gap-3 mt-8">
@@ -55,7 +55,7 @@
                             </div>
 
                             <h2 class="brand-title text-xl sm:text-2xl mb-1">{{ $stage->stage_name }}</h2>
-                            <div class="text-sm font-bold mb-5" style="color:#0A7A6E">{{ $stage->focus_title }}</div>
+                            <div class="text-sm font-bold mb-5" style="color:#00726D">{{ $stage->focus_title }}</div>
 
                             @if($stage->description)
                             <p class="text-sm leading-relaxed mb-6" style="color:#5B6B69">{{ $stage->description }}</p>
@@ -78,7 +78,7 @@
                                 <ul class="space-y-2">
                                     @foreach($stage->milestones as $ms)
                                     <li class="flex items-start gap-3 text-sm" style="color:#5B6B69">
-                                        <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="#0DAA9C" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                        <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="#019F98" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                                         {{ $ms }}
                                     </li>
                                     @endforeach
@@ -98,9 +98,9 @@
                             @endif
 
                             @if($stage->featured_project)
-                            <div class="rounded-xl p-5 mt-2" style="background:rgba(13,170,156,.07); border:1px dashed rgba(13,170,156,.4)">
-                                <div class="text-[.68rem] font-black uppercase tracking-widest mb-2" style="color:#0A7A6E">Flagship project</div>
-                                <div class="font-black" style="color:#0F201E">{{ $stage->featured_project }}</div>
+                            <div class="rounded-xl p-5 mt-2" style="background:rgba(1,159,152,.07); border:1px dashed rgba(1,159,152,.4)">
+                                <div class="text-[.68rem] font-black uppercase tracking-widest mb-2" style="color:#00726D">Flagship project</div>
+                                <div class="font-black" style="color:#16124B">{{ $stage->featured_project }}</div>
                             </div>
                             @endif
                         </div>
@@ -154,7 +154,7 @@
                 <ul class="space-y-3">
                     @foreach($program->outcomes as $outcome)
                     <li class="flex items-start gap-3 text-sm" style="color:#5B6B69">
-                        <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="#0DAA9C" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="#019F98" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         {{ $outcome }}
                     </li>
                     @endforeach
@@ -175,10 +175,10 @@
                 <a href="{{ route('programs.show', $sib->slug) }}" class="brand-card p-6 flex items-center gap-4">
                     <span class="brand-node">{{ $loop->iteration }}</span>
                     <span class="min-w-0">
-                        <span class="block font-black truncate" style="color:#0F201E">{{ $sib->name }}</span>
+                        <span class="block font-black truncate" style="color:#16124B">{{ $sib->name }}</span>
                         <span class="block text-xs font-bold uppercase tracking-wider" style="color:#9AA8A6">Ages {{ $sib->ages }}</span>
                     </span>
-                    <svg class="w-4 h-4 ml-auto flex-shrink-0" fill="none" stroke="#0DAA9C" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    <svg class="w-4 h-4 ml-auto flex-shrink-0" fill="none" stroke="#019F98" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                 </a>
                 @endforeach
             </div>
@@ -188,13 +188,13 @@
 
     {{-- ═══ CTA ════════════════════════════════════════════ --}}
     <section class="px-4 sm:px-6 lg:px-8 pb-32">
-        <div class="max-w-4xl mx-auto brand-card p-12 text-center" style="background:#0F201E; border-color:#0F201E;">
+        <div class="max-w-4xl mx-auto brand-card p-12 text-center" style="background:#16124B; border-color:#16124B;">
             <div class="text-[.7rem] font-black tracking-[.24em] uppercase mb-4" style="color:#5BEBDB">Get started</div>
             <h2 class="text-3xl sm:text-4xl font-black text-white mb-8 leading-tight">
                 Enrol your child on the {{ $program->name }} line.
             </h2>
             <div class="flex flex-wrap justify-center gap-4">
-                <a href="{{ route('register') }}" class="brand-btn" style="background:#0DAA9C; border-color:#0DAA9C;">Create an account</a>
+                <a href="{{ route('register') }}" class="brand-btn" style="background:#019F98; border-color:#019F98;">Create an account</a>
                 <a href="{{ route('contact') }}" class="brand-btn soft">Ask a question</a>
             </div>
         </div>

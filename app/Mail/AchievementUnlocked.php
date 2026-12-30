@@ -27,7 +27,7 @@ class AchievementUnlocked extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Achievement Unlocked! - TLab',
+            subject: 'Achievement Unlocked! - Teehive',
         );
     }
 

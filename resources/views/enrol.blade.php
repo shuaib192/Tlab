@@ -1,19 +1,19 @@
 @extends('layouts.app')
 
 @section('title', 'Register — Foundational Skills Programme')
-@section('description', 'Register your child for the TLab Foundational Skills Programme. Practical skills in coding, Python, digital design, reading, and writing.')
+@section('description', 'Register your child for the Teehive Foundational Skills Programme. Practical skills in coding, Python, digital design, reading, and writing.')
 
 @push('styles')
 <style>
     .landing-nav { background: rgba(255,255,255,.92); backdrop-filter: blur(10px); }
-    .landing-cta { background:#0DAA9C; color:#fff; }
-    .landing-cta:hover { background:#0A7A6E; }
+    .landing-cta { background:#019F98; color:#fff; }
+    .landing-cta:hover { background:#00726D; }
     .form-input { width:100%; border:1.5px solid #E7E5E4; border-radius:.85rem; padding:.75rem 1rem; font-size:.95rem; font-weight:600; color:#1C1917; background:#fff; }
-    .form-input:focus { outline:none; border-color:#0DAA9C; box-shadow:0 0 0 3px rgba(13,170,156,.12); }
+    .form-input:focus { outline:none; border-color:#019F98; box-shadow:0 0 0 3px rgba(1,159,152,.12); }
     .form-label { display:block; font-size:.8rem; font-weight:800; color:#57534E; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.4rem; }
     .option-card { border:1.5px solid #E7E5E4; border-radius:.85rem; padding:.9rem 1rem; cursor:pointer; transition:border-color .15s ease, background .15s ease; }
     .option-card:hover { border-color:#A7F3D0; }
-    input:checked + .option-card { border-color:#0DAA9C; background:#F0FBFA; }
+    input:checked + .option-card { border-color:#019F98; background:#F0FBFA; }
     .option-card input { position:absolute; opacity:0; pointer-events:none; }
     .error-text { font-size:.8rem; font-weight:700; color:#DC2626; margin-top:.35rem; }
 </style>
@@ -25,13 +25,13 @@
     <nav class="landing-nav sticky top-0 z-50 border-b border-gray-100">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-2">
-                <img src="/images/tlab-logo-black.png" alt="TLab" class="h-8 w-auto">
+                <img src="/images/teehive-logo-navy.png" alt="Teehive" class="h-6 w-auto">
             </a>
             <a href="{{ route('programme.enrol') }}" class="landing-cta rounded-xl px-5 py-2.5 text-sm font-bold">Register Your Child</a>
         </div>
     </nav>
 
-    <section class="bg-green-50/50">
+    <section class="bg-teal-50/50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
             <h1 class="font-black text-3xl sm:text-4xl">Register Your Child</h1>
             <p class="mt-2 text-muted">Complete the form below to secure a place in the Foundational Skills Programme. Registration closes 26 September 2026.</p>
@@ -106,7 +106,7 @@
                             <input type="radio" name="class_format" value="physical" @checked(old('class_format', 'physical') === 'physical')>
                             <span class="option-card block">
                                 <span class="block font-black text-sm">Physical</span>
-                                <span class="block text-xs text-muted mt-1">At the TLab centre, in a small group</span>
+                                <span class="block text-xs text-muted mt-1">At the Teehive centre, in a small group</span>
                             </span>
                         </label>
                         <label class="relative block">
@@ -175,7 +175,7 @@
 
                 <p class="text-xs text-muted text-center mt-4">
                     Need help? Email
-                    <a href="mailto:tlabadmin@edfrica.org" class="font-bold text-green-700 hover:underline">tlabadmin@edfrica.org</a>
+                    <a href="mailto:tlabadmin@edfrica.org" class="font-bold text-primary hover:underline">tlabadmin@edfrica.org</a>
                 </p>
             </form>
         </div>
@@ -183,7 +183,7 @@
 
     <footer class="border-t border-gray-100 py-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <p class="text-xs text-muted">TLab by Edfrica · <a href="mailto:tlabadmin@edfrica.org" class="hover:text-ink">tlabadmin@edfrica.org</a></p>
+            <p class="text-xs text-muted">Teehive by Edfrica · <a href="mailto:tlabadmin@edfrica.org" class="hover:text-ink">tlabadmin@edfrica.org</a></p>
         </div>
     </footer>
 

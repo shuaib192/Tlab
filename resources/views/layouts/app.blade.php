@@ -6,14 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @include('partials.analytics')
-    <title>@yield('title', 'TLab') — Africa's Gamified STEM Platform for Kids</title>
+    <title>@yield('title', 'Teehive') — Africa's Gamified STEM Platform for Kids</title>
     <meta name="description"
-        content="@yield('description', 'TLab by Edfrica — a safe, gamified STEM learning ecosystem for African children aged 3–18.')">
-    <link rel="icon" href="/images/tlab-favicon.png">
+        content="@yield('description', 'Teehive by Edfrica — a safe, gamified STEM learning ecosystem for African children aged 3–18.')">
+    <link rel="icon" href="/images/teehive-favicon.png">
 
     <!-- Fonts (self-hosted — eliminates Google CDN latency) -->
-    <link rel="preload" href="/fonts/montserrat-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/montserrat.css">
+    <link rel="preload" href="/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/manrope.css">
 
     <!-- Tailwind (compiled — non-render-blocking) -->
     <link rel="preload" href="/css/tlab.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -25,20 +25,20 @@
     <link rel="stylesheet" href="/css/tlab.css">
     <style>
         html {
-            --c-primary: 13 170 156;
+            --c-primary: 1 159 152;
             --c-accent: 37 99 235;
             --c-violet: 124 58 237;
             --c-amber: 217 119 6;
             --c-coral: 234 88 12;
-            --c-ink: 15 23 42;
+            --c-ink: 22 18 75;
             --c-muted: 100 116 139;
             --c-surface: 248 250 252;
-            --c-mint: 13 170 156;
-            --c-gold: 255 184 0;
+            --c-mint: 1 159 152;
+            --c-gold: 253 169 2;
             --c-sky: 77 195 255;
             --c-cream: 250 245 232;
-            --font-sans: 'Montserrat', sans-serif;
-            --font-display: 'Montserrat', sans-serif;
+            --font-sans: 'Manrope', sans-serif;
+            --font-display: 'Manrope', sans-serif;
             --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
         }
     </style>
@@ -60,8 +60,8 @@
 
         body {
             background: #fff;
-            color: #0F172A;
-            font-family: 'Montserrat', sans-serif;
+            color: #16124B;
+            font-family: 'Manrope', sans-serif;
             overflow-x: hidden;
         }
 
@@ -75,7 +75,7 @@
             align-items: center;
             justify-content: center;
             gap: 24px;
-            background: linear-gradient(135deg, #0F172A 0%, #1a2744 50%, #0F172A 100%);
+            background: linear-gradient(135deg, #16124B 0%, #1a2744 50%, #16124B 100%);
             transition: opacity .2s ease, visibility .2s ease;
         }
 
@@ -89,7 +89,7 @@
             height: 56px;
             border-radius: 50%;
             border: 3px solid rgba(255, 255, 255, 0.15);
-            border-top-color: #0DAA9C;
+            border-top-color: #019F98;
             animation: spin 0.6s linear infinite;
         }
 
@@ -129,7 +129,7 @@
         }
 
         .nav-item:hover {
-            color: #0DAA9C;
+            color: #019F98;
         }
 
         .nav-item::after {
@@ -139,7 +139,7 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: #0DAA9C;
+            background: #019F98;
             border-radius: 99px;
             transition: width .25s;
         }
@@ -189,7 +189,7 @@
 
         .dropdown-link:hover {
             background: #F0FBFA;
-            color: #0DAA9C;
+            color: #019F98;
         }
 
         /* ─── Buttons ─────────────────────────────────────── */
@@ -202,16 +202,16 @@
             border-radius: 12px;
             font-weight: 800;
             font-size: 0.875rem;
-            background: #0DAA9C;
+            background: #019F98;
             color: #fff;
-            box-shadow: 0 4px 20px rgba(13,170,156, 0.3);
+            box-shadow: 0 4px 20px rgba(1,159,152, 0.3);
             transition: all .2s;
         }
 
         .btn-cta:hover {
-            background: #0A7A6E;
+            background: #00726D;
             transform: translateY(-2px);
-            box-shadow: 0 8px 28px rgba(13,170,156, 0.4);
+            box-shadow: 0 8px 28px rgba(1,159,152, 0.4);
         }
 
         .btn-outline {
@@ -224,14 +224,14 @@
             font-weight: 800;
             font-size: 0.875rem;
             background: transparent;
-            color: #0F172A;
+            color: #16124B;
             border: 2px solid #E2E8F0;
             transition: all .2s;
         }
 
         .btn-outline:hover {
-            border-color: #0DAA9C;
-            color: #0DAA9C;
+            border-color: #019F98;
+            color: #019F98;
             transform: translateY(-2px);
         }
 
@@ -244,16 +244,16 @@
             border-radius: 14px;
             font-weight: 800;
             font-size: 1rem;
-            background: #0DAA9C;
+            background: #019F98;
             color: #fff;
-            box-shadow: 0 8px 32px rgba(13,170,156, 0.35);
+            box-shadow: 0 8px 32px rgba(1,159,152, 0.35);
             transition: all .25s;
         }
 
         .btn-hero:hover {
-            background: #0A7A6E;
+            background: #00726D;
             transform: translateY(-3px);
-            box-shadow: 0 14px 40px rgba(13,170,156, 0.45);
+            box-shadow: 0 14px 40px rgba(1,159,152, 0.45);
         }
 
         /* ─── Auth Buttons ───────────────────────────────── */
@@ -267,17 +267,17 @@
             border-radius: 14px;
             font-weight: 800;
             font-size: 0.9rem;
-            background: #0F172A;
+            background: #16124B;
             color: #fff;
             border: 2px solid #1E293B;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+            box-shadow: 0 4px 16px rgba(22, 18, 75, 0.2);
             transition: all .2s;
         }
 
         .btn-edfrica:hover {
             background: #1E293B;
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
+            box-shadow: 0 8px 24px rgba(22, 18, 75, 0.3);
         }
 
         .btn-submit {
@@ -289,16 +289,16 @@
             border-radius: 14px;
             font-weight: 800;
             font-size: 0.95rem;
-            background: #0DAA9C;
+            background: #019F98;
             color: #fff;
-            box-shadow: 0 6px 24px rgba(13,170,156, 0.35);
+            box-shadow: 0 6px 24px rgba(1,159,152, 0.35);
             transition: all .2s;
         }
 
         .btn-submit:hover {
-            background: #0A7A6E;
+            background: #00726D;
             transform: translateY(-2px);
-            box-shadow: 0 10px 32px rgba(13,170,156, 0.45);
+            box-shadow: 0 10px 32px rgba(1,159,152, 0.45);
         }
 
         /* ─── Form Inputs ────────────────────────────────── */
@@ -311,15 +311,15 @@
             font-size: 0.9rem;
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 600;
-            color: #0F172A;
+            color: #16124B;
             outline: none;
             transition: border-color .2s, box-shadow .2s, background .2s;
         }
 
         .form-input:focus {
-            border-color: #0DAA9C;
+            border-color: #019F98;
             background: #fff;
-            box-shadow: 0 0 0 4px rgba(13,170,156, 0.1);
+            box-shadow: 0 0 0 4px rgba(1,159,152, 0.1);
         }
 
         .form-input::placeholder {
@@ -375,7 +375,7 @@
         .xp-fill {
             height: 100%;
             border-radius: 99px;
-            background: linear-gradient(90deg, #0DAA9C, #2563EB);
+            background: linear-gradient(90deg, #019F98, #2563EB);
             transition: width 1.2s cubic-bezier(.34, 1.56, .64, 1);
         }
 
@@ -391,7 +391,7 @@
         .flash-success {
             background: #F0FBFA;
             border: 2px solid #7FDED2;
-            color: #0A7A6E;
+            color: #00726D;
         }
 
         .flash-error {
@@ -458,7 +458,7 @@
     {{-- ═══ PAGE TRANSITION LOADER ════════════════════════════ --}}
     <div id="page-loader" aria-hidden="true">
         <div class="loader-logo-wrap">
-            <img src="/images/tlab-logo-white.png" alt="TLab" class="h-14 w-auto">
+            <img src="/images/teehive-logo-teal.png" alt="Teehive" class="h-9 w-auto">
         </div>
         <div class="loader-ring"></div>
     </div>

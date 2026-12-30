@@ -41,7 +41,7 @@
                     @elseif($setting['type'] === 'color')
                         <input type="color"
                                name="settings[{{ $loop->index + (($settings->keys()->search($group)) * 100) }}][value]"
-                               value="{{ $setting['value'] ?? '#0DAA9C' }}"
+                               value="{{ $setting['value'] ?? '#019F98' }}"
                                class="h-12 w-20 rounded-lg cursor-pointer border border-gray-200 bg-transparent">
                     @elseif($setting['type'] === 'boolean')
                         <select name="settings[{{ $loop->index + (($settings->keys()->search($group)) * 100) }}][value]"

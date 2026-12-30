@@ -5,35 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @include('partials.analytics')
-    <title>@yield('title', 'TLab Kids') — TLab Mission Control</title>
-    <link rel="icon" href="/images/tlab-favicon.png">
+    <title>@yield('title', 'Teehive Kids') — Teehive Mission Control</title>
+    <link rel="icon" href="/images/teehive-favicon.png">
+    <link rel="stylesheet" href="/css/manrope.css">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind (compiled — non-render-blocking) -->
     <link rel="preload" href="/css/tlab.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/css/tlab.css"></noscript>
     <style>
         html {
-            --c-space: 23 16 51;
-            --c-panel: 34 23 71;
-            --c-surface: 42 31 82;
-            --c-ink: 23 16 51;
+            --c-space: 22 18 75;
+            --c-panel: 32 27 96;
+            --c-surface: 42 37 112;
+            --c-ink: 22 18 75;
             --c-cream: 255 246 233;
-            --c-mint: 77 255 162;
-            --c-primary: 77 255 162;
+            --c-mint: 38 196 187;
+            --c-primary: 38 196 187;
             --c-muted: 203 193 224;
-            --c-gold: 255 217 61;
+            --c-gold: 253 169 2;
             --c-sky: 90 215 255;
             --c-bubble: 255 107 181;
             --c-grape: 155 123 255;
             --c-terra: 255 107 77;
             --c-violet: 155 123 255;
-            --font-sans: 'Nunito', sans-serif;
-            --font-display: 'Baloo 2', sans-serif;
+            --font-sans: 'Manrope', sans-serif;
+            --font-display: 'Manrope', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
         }
     </style>
@@ -41,14 +42,14 @@
     <style>
         * { box-sizing: border-box; }
         body {
-            background-color:#171033;
+            background-color:#16124B;
             color:#FFF6E9;
-            font-family:'Nunito',sans-serif;
+            font-family:'Manrope',sans-serif;
             overflow-x:hidden;
             background-image:
                 radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.30) 50%, transparent 51%),
                 radial-gradient(2px 2px at 72% 16%, rgba(255,255,255,.22) 50%, transparent 51%),
-                radial-gradient(1px 1px at 42% 68%, rgba(255,217,61,.40) 50%, transparent 51%),
+                radial-gradient(1px 1px at 42% 68%, rgba(253,169,2,.40) 50%, transparent 51%),
                 radial-gradient(2px 2px at 86% 58%, rgba(255,255,255,.18) 50%, transparent 51%),
                 radial-gradient(1px 1px at 12% 86%, rgba(155,123,255,.45) 50%, transparent 51%),
                 radial-gradient(2px 2px at 55% 45%, rgba(90,215,255,.35) 50%, transparent 51%),
@@ -59,7 +60,7 @@
 
         /* ── Candy neo-brutalist bits ─────────────────── */
         .candy-card {
-            background:#221747;
+            background:#201B60;
             border:2px solid rgba(255,246,233,0.12);
             border-radius:1.5rem;
             transition:transform .25s cubic-bezier(.34,1.56,.64,1), border-color .25s, box-shadow .25s;
@@ -69,8 +70,8 @@
         .hard-shadow-sm { box-shadow:4px 4px 0 rgba(9,6,24,0.85); }
         .btn-candy {
             display:inline-flex; align-items:center; justify-content:center; gap:8px;
-            border:2.5px solid #171033; border-radius:1rem;
-            font-weight:800; color:#171033;
+            border:2.5px solid #16124B; border-radius:1rem;
+            font-weight:800; color:#16124B;
             box-shadow:5px 5px 0 #0a0718;
             transition:transform .12s, box-shadow .12s;
             user-select:none;
@@ -79,7 +80,7 @@
         .btn-candy:active { transform:translate(4px,4px); box-shadow:1px 1px 0 #0a0718; }
         .sticker {
             display:inline-flex; align-items:center; gap:6px;
-            border:2.5px solid #171033; border-radius:1rem;
+            border:2.5px solid #16124B; border-radius:1rem;
             box-shadow:3px 3px 0 #0a0718;
         }
         .museum {
@@ -93,7 +94,7 @@
         @keyframes floaty { 0%,100%{transform:translateY(0) rotate(var(--rot,0deg))} 50%{transform:translateY(-14px) rotate(var(--rot,0deg))} }
         .spin-slow { animation:spin 14s linear infinite; }
         @keyframes spin { to { transform:rotate(360deg); } }
-        .blink-caret { border-right:3px solid #4DFFA2; animation:caret .8s step-end infinite; }
+        .blink-caret { border-right:3px solid #26C4BB; animation:caret .8s step-end infinite; }
         @keyframes caret { 50%{ border-color:transparent; } }
         .bounce-in { animation:bounceIn .5s cubic-bezier(.34,1.56,.64,1); }
         @keyframes bounceIn { 0%{transform:scale(0) rotate(-6deg);opacity:0} 55%{transform:scale(1.18) rotate(2deg)} 100%{transform:scale(1) rotate(0);opacity:1} }
@@ -110,11 +111,10 @@
         }
 
         /* ── Cockpit HUD pods ─────────────────────────── */
-        .tlab-logo { filter:drop-shadow(0 3px 0 rgba(9,6,24,.9)); }
-        .hud-pod {
+                .hud-pod {
             position:fixed; z-index:60;
             display:inline-flex; align-items:center; gap:8px;
-            background:#221747;
+            background:#201B60;
             border:2px solid rgba(255,246,233,.16); border-radius:1.1rem;
             box-shadow:5px 5px 0 rgba(9,6,24,.92);
             backdrop-filter:blur(6px);
@@ -126,14 +126,14 @@
         #kid-loader {
             position:fixed; inset:0; z-index:9999;
             display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
-            background:#171033;
+            background:#16124B;
             transition:opacity .25s ease, visibility .25s ease;
         }
         #kid-loader.out { opacity:0; visibility:hidden; }
         .loader-wrap { position:relative; display:grid; place-items:center; width:164px; height:120px; }
         .loader-wrap::before {
             content:''; position:absolute; inset:0; border-radius:50%;
-            background:radial-gradient(circle, rgba(77,255,162,.28), rgba(90,215,255,.12) 45%, transparent 70%);
+            background:radial-gradient(circle, rgba(38,196,187,.28), rgba(90,215,255,.12) 45%, transparent 70%);
             animation:pulseGlow 1.1s ease-in-out infinite;
         }
         @keyframes pulseGlow { 0%,100%{transform:scale(.92); opacity:.75} 50%{transform:scale(1.08); opacity:1} }
@@ -143,8 +143,8 @@
         /* ── Geometric deco (no emoji zone) ───────────── */
         .geo-ring { display:inline-block; width:34px; height:34px; border-radius:50%; border:3px solid rgba(155,123,255,.55); position:relative; }
         .geo-ring::after { content:''; position:absolute; inset:8px; border-radius:50%; border:2px solid rgba(255,246,233,.3); }
-        .geo-ring::before { content:''; position:absolute; top:50%; left:50%; width:4px; height:4px; border-radius:50%; background:#FFD93D; transform:translate(-50%,-50%); }
-        .geo-diamond { display:inline-block; width:20px; height:20px; transform:rotate(45deg); background:rgba(255,217,61,.7); border:2px solid rgba(255,246,233,.25); }
+        .geo-ring::before { content:''; position:absolute; top:50%; left:50%; width:4px; height:4px; border-radius:50%; background:#FDA902; transform:translate(-50%,-50%); }
+        .geo-diamond { display:inline-block; width:20px; height:20px; transform:rotate(45deg); background:rgba(253,169,2,.7); border:2px solid rgba(255,246,233,.25); }
         .geo-plus { display:inline-block; width:26px; height:26px; position:relative; }
         .geo-plus::before,.geo-plus::after { content:''; position:absolute; background:rgba(255,107,181,.6); }
         .geo-plus::before { left:50%; top:2px; bottom:2px; width:3px; transform:translateX(-50%); }
@@ -163,7 +163,7 @@
             background:rgba(255,246,233,.05); color:#FFF6E9;
             font-weight:800; outline:none; transition:all .15s;
         }
-        .input-candy:focus { border-color:#4DFFA2; background:rgba(77,255,162,.06); box-shadow:0 0 0 4px rgba(77,255,162,.12); }
+        .input-candy:focus { border-color:#26C4BB; background:rgba(38,196,187,.06); box-shadow:0 0 0 4px rgba(38,196,187,.12); }
         .input-candy::placeholder { color:rgba(255,246,233,.35); font-weight:600; }
     </style>
 
@@ -175,9 +175,9 @@
 {{-- Rocketship loader --}}
 <div id="kid-loader" aria-hidden="true">
     <div class="loader-wrap">
-        <img src="/images/tlab-logo-white.png" alt="TLab" class="loader-logo">
+        <img src="/images/teehive-logo-teal.png" alt="Teehive" class="loader-logo">
     </div>
-    <div class="museum text-mint blink-caret">// TLAB MISSION CONTROL //</div>
+    <div class="museum text-mint blink-caret">// TEEHIVE MISSION CONTROL //</div>
 </div>
 
 {{-- Floating space deco --}}
@@ -192,7 +192,7 @@
 
 {{-- Cockpit HUD: brand nameplate + XP pod + exit hatch (no nav bar) --}}
 <a href="{{ route('child.dashboard') }}" class="hud-pod pod-in top-4 left-4 pl-2.5 pr-4 py-1.5 -rotate-1 hover:rotate-0 hover:border-cream/35 transition-all group">
-    <img src="/images/tlab-logo-white.png" alt="TLab" class="h-8 w-auto tlab-logo group-hover:scale-105 transition-transform">
+    <img src="/images/teehive-logo-teal.png" alt="Teehive" class="h-6 w-auto group-hover:scale-105 transition-transform">
     <span class="h-6 w-px bg-cream/15"></span>
     <span class="leading-none py-0.5">
         <span class="museum text-mint block mb-1">KIDS // MISSION</span>
@@ -230,7 +230,7 @@
 
 <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24 pb-16 sm:pb-20">
     @if(session('success'))
-        <div class="mb-6 candy-card hard-shadow-sm rounded-2xl px-5 py-4 text-sm font-bold" style="border-color:rgba(77,255,162,.5);background:rgba(77,255,162,.12)">
+        <div class="mb-6 candy-card hard-shadow-sm rounded-2xl px-5 py-4 text-sm font-bold" style="border-color:rgba(38,196,187,.5);background:rgba(38,196,187,.12)">
             <span class="inline-block w-4 h-4 mr-1.5 text-mint align-[-3px]" aria-hidden="true">✓</span>{{ session('success') }}
         </div>
     @endif
@@ -246,7 +246,7 @@
 {{-- Footer --}}
 <footer class="relative z-10 border-t-2 border-cream/10 mt-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <span class="museum text-cream/40">// TLAB FOR KIDS //</span>
+        <span class="museum text-cream/40">// TEEHIVE FOR KIDS //</span>
         <span class="text-cream/50 font-bold text-xs">Built for explorers. Every click counts XP.</span>
     </div>
 </footer>

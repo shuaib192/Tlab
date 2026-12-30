@@ -71,7 +71,7 @@ class JitsiService
         $payload = $this->base64Url(json_encode([
             'context' => [
                 'user' => array_filter([
-                    'name' => $identity['name'] ?? 'TLab Student',
+                    'name' => $identity['name'] ?? 'Teehive Student',
                     'email' => $identity['email'] ?? null,
                     'avatar' => $identity['avatar'] ?? null,
                 ]),

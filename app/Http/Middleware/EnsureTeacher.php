@@ -21,7 +21,7 @@ class EnsureTeacher
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('login')->with('error', 'This account is suspended. Contact TLab support.');
+            return redirect()->route('login')->with('error', 'This account is suspended. Contact Teehive support.');
         }
 
         if (! $user->isTeacher()) {

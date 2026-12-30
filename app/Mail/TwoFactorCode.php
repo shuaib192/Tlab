@@ -24,7 +24,7 @@ class TwoFactorCode extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Your TLab verification code');
+        return new Envelope(subject: 'Your Teehive verification code');
     }
 
     public function content(): Content

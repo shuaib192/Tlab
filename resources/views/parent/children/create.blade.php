@@ -20,7 +20,7 @@
                 </div>
                 <div>
                     <h1 class="font-black text-2xl sm:text-3xl text-ink">Add a Child Profile</h1>
-                    <p class="text-muted font-semibold text-sm mt-1">Set up your child's TLab learning journey. Takes 2 minutes.</p>
+                    <p class="text-muted font-semibold text-sm mt-1">Set up your child's Teehive learning journey. Takes 2 minutes.</p>
                 </div>
             </div>
         </div>
@@ -145,7 +145,7 @@
                         <label class="form-label">Skill Level</label>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             @foreach([
-                                'beginner' => ['text' => 'Beginner', 'svg' => 'M3 3v1.5A5.5 5.5 0 008.5 10H13m1-6v7m-2-7v7m-5 5h10', 'color' => '#0DAA9C', 'bg' => '#F0FBFA'],
+                                'beginner' => ['text' => 'Beginner', 'svg' => 'M3 3v1.5A5.5 5.5 0 008.5 10H13m1-6v7m-2-7v7m-5 5h10', 'color' => '#019F98', 'bg' => '#F0FBFA'],
                                 'intermediate' => ['text' => 'Intermediate', 'svg' => 'M13 2L3 14h7l-1 8 10-12h-7l1-8z', 'color' => '#2563EB', 'bg' => '#EFF6FF'],
                                 'advanced' => ['text' => 'Advanced', 'svg' => 'M15.36 2.64c1.96 1.76 4.57 3.1 7.14 3.43-.33 2.57-1.67 5.18-3.43 7.14-3.83 3.83-8 5.29-8 5.29l-6-6s1.46-4.17 5.29-8c1.96-1.96 4.57-3.11 7.14-3.43zM5.5 16.5c-1.5 1.5-2.5 5-2.5 5s3.5-1 5-2.5', 'color' => '#D97706', 'bg' => '#FFFBEB'],
                             ] as $value => $level)
@@ -216,7 +216,7 @@
                         <div>
                             <p class="font-bold text-sm text-ink">After creating this profile, you can:</p>
                             <ul class="text-sm text-muted mt-2 space-y-1.5">
-                                <li class="flex items-center gap-2">· Enroll them in any TLab club and course</li>
+                                <li class="flex items-center gap-2">· Enroll them in any Teehive club and course</li>
                                 <li class="flex items-center gap-2">· Track their XP, rank, and attendance</li>
                                 <li class="flex items-center gap-2">· Switch to their dashboard to see their view</li>
                                 <li class="flex items-center gap-2">· Edit or manage their profile anytime</li>
@@ -228,7 +228,7 @@
                 <div class="mt-6">
                     <button type="submit"
                             class="w-full py-4 rounded-2xl font-bold text-white text-base transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-lg hover:shadow-xl"
-                            style="background:linear-gradient(135deg,#0DAA9C,#0A7A6E)">
+                            style="background:linear-gradient(135deg,#019F98,#00726D)">
                         <span class="flex items-center justify-center gap-3">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
                             Create Child Profile

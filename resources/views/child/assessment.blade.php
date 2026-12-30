@@ -9,9 +9,9 @@
     @keyframes slideIn{0%{opacity:0;transform:translateX(30px) scale(0.97)}100%{opacity:1;transform:translateX(0) scale(1)}}
     @keyframes slideOut{0%{opacity:1;transform:translateX(0) scale(1)}100%{opacity:0;transform:translateX(-30px) scale(0.97)}}
     .option-btn{cursor:pointer;transition:all 0.2s cubic-bezier(.16,1,.3,1);border:2px solid rgba(250,245,232,0.08)}
-    .option-btn:hover{border-color:rgba(78,153,102,0.3);transform:translateX(4px)}
-    .option-btn.selected{border-color:#4E9966;background:rgba(78,153,102,0.1);transform:translateX(4px)}
-    .option-btn.correct{border-color:#4E9966;background:rgba(78,153,102,0.15);color:#4E9966}
+    .option-btn:hover{border-color:rgba(1,159,152,0.3);transform:translateX(4px)}
+    .option-btn.selected{border-color:#4E9966;background:rgba(1,159,152,0.1);transform:translateX(4px)}
+    .option-btn.correct{border-color:#4E9966;background:rgba(1,159,152,0.15);color:#4E9966}
     .option-btn.wrong{border-color:#C24B1E;background:rgba(194,75,30,0.1);color:#C24B1E}
     .bounce-in{animation:bounceIn 0.5s cubic-bezier(.34,1.56,.64,1)}
     @keyframes bounceIn{0%{transform:scale(0);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
@@ -20,7 +20,7 @@
     .confetti-piece{position:fixed;width:10px;height:10px;z-index:9999;pointer-events:none;animation:confettiFall 3s ease-out forwards}
     @keyframes confettiFall{0%{transform:translateY(-10vh) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
     .progress-dot{width:10px;height:10px;border-radius:50%;transition:all 0.3s ease;cursor:pointer}
-    .progress-dot.active{transform:scale(1.3);box-shadow:0 0 8px rgba(78,153,102,0.5)}
+    .progress-dot.active{transform:scale(1.3);box-shadow:0 0 8px rgba(1,159,152,0.5)}
     .progress-dot.correct{background:#4E9966!important}
     .progress-dot.wrong{background:#C24B1E!important}
     .progress-dot.skipped{background:rgba(250,245,232,0.15)!important}
@@ -64,7 +64,7 @@
 <main class="max-w-3xl mx-auto px-4 sm:px-8 py-6 sm:py-10">
 
     @if($existingAttempt && $existingAttempt->status === 'passed')
-    <div class="mb-6 sm:mb-8 rounded-3xl p-4 sm:p-6 bounce-in" style="background:rgba(78,153,102,0.1);border:1px solid rgba(78,153,102,0.3)">
+    <div class="mb-6 sm:mb-8 rounded-3xl p-4 sm:p-6 bounce-in" style="background:rgba(1,159,152,0.1);border:1px solid rgba(1,159,152,0.3)">
         <div class="flex items-center gap-3 sm:gap-4">
             <div class="text-3xl sm:text-4xl">✓</div>
             <div>
@@ -154,7 +154,7 @@
 
     {{-- Result Modal --}}
     <div id="result-modal" class="fixed inset-0 z-[999] flex items-center justify-center p-4 hidden" style="background:rgba(0,0,0,0.7);backdrop-filter:blur(8px)">
-        <div class="w-full max-w-md rounded-3xl p-6 sm:p-8 text-center bounce-in" id="result-card" style="background:#141A16;border:2px solid rgba(78,153,102,0.3)">
+        <div class="w-full max-w-md rounded-3xl p-6 sm:p-8 text-center bounce-in" id="result-card" style="background:#141A16;border:2px solid rgba(1,159,152,0.3)">
             <div id="result-icon" class="text-5xl sm:text-6xl mb-4 font-black text-mint">✓</div>
             <h2 id="result-title" class="font-display text-xl sm:text-2xl font-black text-cream mb-2">Great Job!</h2>
             <div class="my-4 sm:my-6">

@@ -3,7 +3,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16">
             <a href="{{ route('home') }}" class="flex items-center gap-2 flex-shrink-0" data-no-transition>
-                <img src="/images/tlab-logo-color.png" alt="TLab" class="h-8 w-auto">
+                <img src="/images/teehive-logo-navy.png" alt="Teehive" class="h-6 w-auto">
             </a>
             <div class="hidden md:flex items-center gap-3">
                 <span class="paper-tag">{{ $label }}</span>

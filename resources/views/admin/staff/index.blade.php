@@ -56,7 +56,7 @@
                                 @if($user->isSuspended())
                                 <form method="POST" action="{{ route('admin.staff.reactivate', $user) }}">
                                     @csrf
-                                    <button class="btn-secondary text-xs px-3 py-2" style="color:#4DFFA2;border-color:rgba(77,255,162,0.3)">Reactivate</button>
+                                    <button class="btn-secondary text-xs px-3 py-2" style="color:#26C4BB;border-color:rgba(38,196,187,0.3)">Reactivate</button>
                                 </form>
                                 @else
                                 @if($user->role === 'admin')

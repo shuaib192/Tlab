@@ -157,7 +157,7 @@
                 </div>
                 <div>
                     <div class="font-bold text-sm group-hover:text-cream transition-colors">View Site</div>
-                    <div class="text-xs text-cream/40">Go to TLab homepage</div>
+                    <div class="text-xs text-cream/40">Go to Teehive homepage</div>
                 </div>
             </a>
         </div>

@@ -42,7 +42,7 @@ class LoginController extends Controller
 
         if ($user->isSuspended()) {
             return back()->withErrors([
-                'email' => 'This account is suspended. Contact TLab support.',
+                'email' => 'This account is suspended. Contact Teehive support.',
             ])->onlyInput('email');
         }
 

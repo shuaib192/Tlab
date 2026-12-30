@@ -8,8 +8,8 @@
 {{-- Hero Section --}}
 <section class="relative pt-36 pb-20 bg-ink overflow-hidden">
     <div class="absolute inset-0 z-0">
-        <div class="absolute inset-0 bg-gradient-to-br from-green-950/40 via-ink to-indigo-950/40"></div>
-        <div class="absolute top-1/4 right-0 w-80 h-80 rounded-full blur-[100px] opacity-25" style="background:#0DAA9C"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-ink/40 via-ink to-indigo-950/40"></div>
+        <div class="absolute top-1/4 right-0 w-80 h-80 rounded-full blur-[100px] opacity-25" style="background:#019F98"></div>
         <div class="absolute bottom-1/4 left-0 w-80 h-80 rounded-full blur-[100px] opacity-20" style="background:#7C3AED"></div>
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -72,7 +72,7 @@
                         </div>
 
                         <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center flex-shrink-0">
+                            <div class="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center flex-shrink-0">
                                 <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
                                     <path d="M12.031 0C5.385 0 0 5.386 0 12.034c0 2.128.555 4.195 1.61 6.01L.027 24l6.096-1.597A11.967 11.967 0 0 0 12.031 24c6.645 0 12.03-5.385 12.03-12.034C24.062 5.386 18.677 0 12.031 0zm5.503 16.479c-.302-.151-1.787-.883-2.062-.983-.276-.101-.477-.151-.678.15-.201.302-.779.983-.954 1.185-.176.201-.352.226-.653.075-2.228-1.116-3.557-2.315-4.9-4.603-.176-.302-.019-.465.132-.615.136-.136.302-.352.453-.528.151-.176.201-.302.302-.503.1-.201.05-.377-.025-.528-.076-.151-.678-1.633-.929-2.235-.245-.588-.494-.508-.678-.518-.175-.008-.376-.008-.577-.008-.2 0-.528.075-.804.377-1.055 1.029-1.055 2.512 0 3.115 1.08 2.913 1.231 3.114.151.201 2.125 3.24 5.143 4.544.718.31 1.278.495 1.716.634.721.228 1.378.196 1.895.118.577-.086 1.787-.73 2.038-1.436.251-.706.251-1.308.176-1.437-.075-.125-.276-.2-.577-.351z"/>
                                 </svg>

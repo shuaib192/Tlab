@@ -12,12 +12,12 @@
 
 /* Gradient background for left panel */
 .left-panel {
-  background: linear-gradient(145deg, #052e16 0%, #14532d 55%, #166534 100%);
+  background: linear-gradient(145deg, #16124B 0%, #221D66 55%, #019F98 100%);
 }
 
 /* Button animations */
 .btn-submit {
-  background: linear-gradient(90deg, #4ade80, #a855f7);
+  background: #019F98;
   color: #fff;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }

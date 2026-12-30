@@ -15,12 +15,14 @@
     $logoText = 'Edfrica';
     
     // 1. Detect Premium Brand Themes
-    if (str_contains($brandLower, 'tlab') || str_contains($urlLower, 'tlab')) {
-        $primaryColor = '#10b981'; // TLab Emerald Green
-        $primaryDark = '#059669';
-        $secondaryColor = '#3b82f6';
-        $glowColor = 'rgba(16, 185, 129, 0.15)';
-        $logoText = 'TLab';
+    // 'tlab' stays in the check because the OAuth client may still use the old name.
+    if (str_contains($brandLower, 'teehive') || str_contains($urlLower, 'teehive')
+        || str_contains($brandLower, 'tlab') || str_contains($urlLower, 'tlab')) {
+        $primaryColor = '#019F98'; // Teehive teal
+        $primaryDark = '#00726D';
+        $secondaryColor = '#16124B'; // Teehive navy
+        $glowColor = 'rgba(1, 159, 152, 0.15)';
+        $logoText = 'Teehive';
     } elseif (str_contains($brandLower, 'buyniger') || str_contains($urlLower, 'buyniger')) {
         $primaryColor = '#f97316'; // BuyNiger Vibrant Orange
         $primaryDark = '#ea580c';
@@ -52,16 +54,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Authorize {{ $brandName }} - Edfrica Identity</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/manrope.css">
     <style>
         :root {
             --primary: {{ $primaryColor }};
             --primary-dark: {{ $primaryDark }};
             --secondary: {{ $secondaryColor }};
-            --bg-dark: #0f172a;
+            --bg-dark: #16124B;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --glass-bg: rgba(15, 23, 42, 0.45);
+            --glass-bg: rgba(22, 18, 75, 0.45);
             --glass-border: rgba(255, 255, 255, 0.08);
             --glow: {{ $glowColor }};
         }
@@ -70,7 +72,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Manrope', sans-serif;
             -webkit-font-smoothing: antialiased;
         }
 

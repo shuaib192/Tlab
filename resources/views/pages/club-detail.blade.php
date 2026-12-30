@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', $club['name'] . ' — TLab')
+@section('title', $club['name'] . ' — Teehive')
 
 @section('content')
 
@@ -22,7 +22,7 @@ $heroImg = $heroImages[$club['slug']] ?? $heroImages['stem-club'];
         <img src="{{ $heroImg }}" alt="{{ $club['name'] }} African students" class="w-full h-full object-cover opacity-90 transition-opacity duration-300"
              fetchpriority="high" decoding="async"
              onload="this.classList.remove('opacity-0')" onerror="this.style.display='none'">
-        <div class="absolute inset-0" style="background:linear-gradient(to top,#0F172A 35%,rgba(15,23,42,0.7) 65%,rgba(15,23,42,0.2) 100%)"></div>
+        <div class="absolute inset-0" style="background:linear-gradient(to top,#16124B 35%,rgba(22,18,75,0.7) 65%,rgba(22,18,75,0.2) 100%)"></div>
         <div class="absolute inset-0 mix-blend-multiply opacity-30" style="background:{{ $club['gradient'] }}"></div>
     </div>
 
@@ -136,7 +136,7 @@ $heroImg = $heroImages[$club['slug']] ?? $heroImages['stem-club'];
                 <div class="tcard p-6 reveal" data-delay="220">
                     <h4 class="font-black text-sm text-ink mb-4 uppercase tracking-wider">Other Programmes</h4>
                     <div class="space-y-2">
-                        @foreach(['stem-club'=>['STEM Club','#0DAA9C'],'brain-club'=>['Brain Club','#2563EB'],'art-craft'=>['Art & Craft','#EA580C'],'leadership'=>['Leadership Club','#7C3AED']] as $s=>[$n,$c])
+                        @foreach(['stem-club'=>['STEM Club','#019F98'],'brain-club'=>['Brain Club','#2563EB'],'art-craft'=>['Art & Craft','#EA580C'],'leadership'=>['Leadership Club','#7C3AED']] as $s=>[$n,$c])
                         @if($s !== $club['slug'])
                         <a href="{{ route('club.detail', $s) }}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-surface transition-colors group">
                             <div class="w-2 h-2 rounded-full flex-shrink-0" style="background:{{ $c }}"></div>

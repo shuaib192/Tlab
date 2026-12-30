@@ -5,7 +5,7 @@
 @section('content')
 <div class="min-h-screen flex items-center justify-center p-8">
     <div class="w-full max-w-md">
-        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(78,153,102,0.1); border:1px solid rgba(78,153,102,0.3)">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(1,159,152,0.1); border:1px solid rgba(1,159,152,0.3)">
             <svg class="w-8 h-8 text-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
         </div>
 
@@ -47,7 +47,7 @@
             </div>
             <button type="submit"
                     class="w-full py-4 rounded-xl font-bold text-white text-lg transition-all hover:scale-[1.02] active:scale-95"
-                    style="background:linear-gradient(135deg,#4E9966,#2a6e44); box-shadow:0 8px 32px rgba(78,153,102,0.3)">
+                    style="background:linear-gradient(135deg,#4E9966,#2a6e44); box-shadow:0 8px 32px rgba(1,159,152,0.3)">
                 Set New Password
             </button>
         </form>

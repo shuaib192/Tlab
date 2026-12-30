@@ -27,7 +27,7 @@ class PaymentConfirmation extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Payment Confirmed - TLab Subscription',
+            subject: 'Payment Confirmed - Teehive Subscription',
         );
     }
 

@@ -36,7 +36,7 @@
             </div>
 
             <div class="mt-8 pt-6 border-t border-gray-100">
-                <p class="text-xs text-muted/50">Verified via TLab Certificate Verification System</p>
+                <p class="text-xs text-muted/50">Verified via Teehive Certificate Verification System</p>
             </div>
         </div>
     </div>

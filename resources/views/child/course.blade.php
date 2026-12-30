@@ -15,11 +15,11 @@
     .slide-up{animation:slideUp 0.4s ease-out}
     @keyframes slideUp{0%{transform:translateY(20px);opacity:0}100%{transform:translateY(0);opacity:1}}
     .pulse-glow{animation:pulseGlow 2s ease-in-out infinite}
-    @keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(78,153,102,0.2)}50%{box-shadow:0 0 40px rgba(78,153,102,0.4)}}
+    @keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(1,159,152,0.2)}50%{box-shadow:0 0 40px rgba(1,159,152,0.4)}}
     .confetti-piece{position:fixed;width:10px;height:10px;z-index:9999;pointer-events:none;animation:confettiFall 3s ease-out forwards}
     @keyframes confettiFall{0%{transform:translateY(-10vh) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
     .module-complete-glow{animation:moduleGlow 2s ease-out}
-    @keyframes moduleGlow{0%{box-shadow:0 0 0 rgba(78,153,102,0.5)}50%{box-shadow:0 0 30px rgba(78,153,102,0.3)}100%{box-shadow:0 0 0 rgba(78,153,102,0)}}
+    @keyframes moduleGlow{0%{box-shadow:0 0 0 rgba(1,159,152,0.5)}50%{box-shadow:0 0 30px rgba(1,159,152,0.3)}100%{box-shadow:0 0 0 rgba(1,159,152,0)}}
     .celebrate-text{animation:celebrate 1s cubic-bezier(.34,1.56,.64,1)}
     @keyframes celebrate{0%{transform:scale(0) rotate(-10deg);opacity:0}60%{transform:scale(1.2) rotate(3deg)}100%{transform:scale(1) rotate(0);opacity:1}}
     .xp-float{animation:xpFloat 1.5s ease-out forwards;pointer-events:none}
@@ -61,7 +61,7 @@
     @endif
 
     {{-- Hero with Progress --}}
-    <div class="rounded-3xl p-6 sm:p-8 mb-8 relative overflow-hidden" style="background:linear-gradient(135deg,rgba(78,153,102,0.12),rgba(78,153,102,0.03));border:1px solid rgba(78,153,102,0.25)">
+    <div class="rounded-3xl p-6 sm:p-8 mb-8 relative overflow-hidden" style="background:linear-gradient(135deg,rgba(1,159,152,0.12),rgba(1,159,152,0.03));border:1px solid rgba(1,159,152,0.25)">
         <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full blur-3xl opacity-15" style="background:#4E9966"></div>
         <div class="absolute -left-10 -bottom-10 w-48 h-48 rounded-full blur-3xl opacity-10" style="background:#2a6e44"></div>
         <div class="relative z-10">
@@ -97,7 +97,7 @@
                              style="width:0%;background:linear-gradient(90deg,#4E9966,#2a6e44)"></div>
                     </div>
                     <div class="flex gap-4 mt-3 text-xs sm:text-sm">
-                        <div class="text-center px-3 py-2 rounded-xl" style="background:rgba(78,153,102,0.1)">
+                        <div class="text-center px-3 py-2 rounded-xl" style="background:rgba(1,159,152,0.1)">
                             <div class="font-display font-black text-mint">{{ $totalLessons }}</div>
                             <div class="text-cream/40 text-[10px] font-bold">Lessons</div>
                         </div>
@@ -105,7 +105,7 @@
                             <div class="font-display font-black text-gold">{{ $completedLessons }}</div>
                             <div class="text-cream/40 text-[10px] font-bold">Done</div>
                         </div>
-                        <div class="text-center px-3 py-2 rounded-xl" style="background:rgba(78,153,102,0.05)">
+                        <div class="text-center px-3 py-2 rounded-xl" style="background:rgba(1,159,152,0.05)">
                             <div class="font-display font-black text-cream/60">{{ $totalLessons - $completedLessons }}</div>
                             <div class="text-cream/40 text-[10px] font-bold">Remaining</div>
                         </div>
@@ -152,7 +152,7 @@
                             <span class="hidden sm:inline-block w-2 h-2 rounded-full {{ $ls->status === 'live' ? 'bg-cyan-300 animate-pulse' : 'bg-cream/20' }}"></span>
                             <a href="{{ route('live.room', $ls) }}?enrollment={{ $enrollment->id }}"
                                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black tracking-wide transition-transform hover:scale-105 no-underline"
-                               style="background:{{ $ls->status === 'live' ? '#0DAA9C' : 'rgba(0,229,255,0.15)' }};color:{{ $ls->status === 'live' ? '#0B0D10' : '#67e8f9' }};border:1px solid rgba(0,229,255,0.5)">
+                               style="background:{{ $ls->status === 'live' ? '#019F98' : 'rgba(0,229,255,0.15)' }};color:{{ $ls->status === 'live' ? '#0B0D10' : '#67e8f9' }};border:1px solid rgba(0,229,255,0.5)">
                                 {{ $ls->status === 'live' ? 'Join Now' : 'Join Class' }}
                             </a>
                         @endif
@@ -207,7 +207,7 @@
                                     <span class="px-1.5 py-0.5 rounded text-[9px] font-bold" style="background:rgba(194,75,30,0.15);color:#C24B1E">LATE</span>
                                 @endif
                                 @if($sub->score !== null)
-                                    <span class="px-1.5 py-0.5 rounded text-[9px] font-bold" style="background:rgba(78,153,102,0.15);color:#4E9966">{{ $sub->score }}/{{ $a->max_score }}</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[9px] font-bold" style="background:rgba(1,159,152,0.15);color:#4E9966">{{ $sub->score }}/{{ $a->max_score }}</span>
                                 @endif
                                 @if($sub->version > 1)
                                     <span class="text-cream/30">v{{ $sub->version }}</span>
@@ -218,7 +218,7 @@
                     <div class="flex-shrink-0">
                         <a href="{{ route('child.project', [$enrollment, $a]) }}"
                            class="inline-flex items-center gap-1 px-4 py-2 rounded-xl font-bold text-[10px] sm:text-xs transition-all hover:scale-105 no-underline"
-                           style="background:{{ $sub ? 'rgba(212,162,36,0.15)' : 'rgba(78,153,102,0.15)' }};color:{{ $sub ? '#D4A224' : '#4E9966' }}">
+                           style="background:{{ $sub ? 'rgba(212,162,36,0.15)' : 'rgba(1,159,152,0.15)' }};color:{{ $sub ? '#D4A224' : '#4E9966' }}">
                             @if($sub)
                                 {{ $sub->status === 'returned_for_revision' ? 'Revise' : ($sub->score !== null ? 'View Result' : 'Update') }}
                             @else
@@ -247,7 +247,7 @@
                  onclick="toggleModule({{ $index }})">
                 <div class="flex items-center gap-3 sm:gap-4 min-w-0">
                     <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-black text-base sm:text-lg flex-shrink-0 transition-all duration-300"
-                         style="background:{{ $modComplete ? 'rgba(78,153,102,0.2)' : 'rgba(78,153,102,0.1)' }};color:{{ $modComplete ? '#4E9966' : 'rgba(250,245,232,0.5)' }}">
+                         style="background:{{ $modComplete ? 'rgba(1,159,152,0.2)' : 'rgba(1,159,152,0.1)' }};color:{{ $modComplete ? '#4E9966' : 'rgba(250,245,232,0.5)' }}">
                         @if($modComplete)
                         <svg class="w-5 h-5 sm:w-6 sm:h-6 bounce-in" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                         @else
@@ -263,7 +263,7 @@
                 </div>
                 <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
                     @if($modComplete)
-                    <span class="text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full" style="background:rgba(78,153,102,0.15);color:#4E9966">✓ Complete</span>
+                    <span class="text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full" style="background:rgba(1,159,152,0.15);color:#4E9966">✓ Complete</span>
                     @endif
                     <span class="text-cream/40 text-[10px] sm:text-xs font-bold hidden sm:inline">{{ $modDone }}/{{ $modTotal }}</span>
                     <svg class="accordion-arrow w-4 h-4 sm:w-5 sm:h-5 text-cream/40 {{ $index === 0 ? 'open' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -276,9 +276,9 @@
                     @forelse($module->lessons as $lesson)
                     <a href="{{ route('child.lesson', $lesson->id) }}" 
                        class="lesson-link flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl transition-all duration-200 hover:scale-[1.01]"
-                       style="background:{{ $lesson->completed ? 'rgba(78,153,102,0.06)' : 'rgba(250,245,232,0.02)' }};border:1px solid {{ $lesson->completed ? 'rgba(78,153,102,0.15)' : 'transparent' }}">
+                       style="background:{{ $lesson->completed ? 'rgba(1,159,152,0.06)' : 'rgba(250,245,232,0.02)' }};border:1px solid {{ $lesson->completed ? 'rgba(1,159,152,0.15)' : 'transparent' }}">
                         <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center flex-shrink-0 transition-all"
-                             style="background:{{ $lesson->completed ? 'rgba(78,153,102,0.15)' : 'rgba(250,245,232,0.05)' }};color:{{ $lesson->completed ? '#4E9966' : 'rgba(250,245,232,0.4)' }}">
+                             style="background:{{ $lesson->completed ? 'rgba(1,159,152,0.15)' : 'rgba(250,245,232,0.05)' }};color:{{ $lesson->completed ? '#4E9966' : 'rgba(250,245,232,0.4)' }}">
                             @if($lesson->completed)
                             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             @else
@@ -295,10 +295,10 @@
                         </div>
                         <div class="flex-shrink-0">
                             @if($lesson->completed)
-                            <span class="chip text-[10px] sm:text-xs" style="background:rgba(78,153,102,0.12);color:#4E9966">✓ Done</span>
+                            <span class="chip text-[10px] sm:text-xs" style="background:rgba(1,159,152,0.12);color:#4E9966">✓ Done</span>
                             @else
                             <span class="inline-flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-bold text-[10px] sm:text-xs transition-all hover:scale-105" 
-                                  style="background:rgba(78,153,102,0.15);color:#4E9966">
+                                  style="background:rgba(1,159,152,0.15);color:#4E9966">
                                 Start
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                             </span>
@@ -321,7 +321,7 @@
 
     {{-- Course Complete Celebration --}}
     @if($progress == 100)
-    <div class="mt-8 rounded-3xl p-6 sm:p-8 text-center celebrate-text" style="background:linear-gradient(135deg,rgba(78,153,102,0.12),rgba(78,153,102,0.03));border:1px solid rgba(78,153,102,0.3)">
+    <div class="mt-8 rounded-3xl p-6 sm:p-8 text-center celebrate-text" style="background:linear-gradient(135deg,rgba(1,159,152,0.12),rgba(1,159,152,0.03));border:1px solid rgba(1,159,152,0.3)">
         <div class="inline-flex mb-4"><span class="geo-ring" style="width:56px;height:56px"></span></div>
         <h2 class="font-display text-xl sm:text-2xl font-black text-mint mb-2">Course Complete!</h2>
         <p class="text-cream/60 text-sm sm:text-base mb-4">Amazing work! You've completed all lessons in this course.</p>

@@ -10,30 +10,30 @@
         @include('parent.partials.stepper', ['step' => 5, 'club' => $enrollment->course->club])
 
         <div class="paper-card p-8 sm:p-10 text-center">
-            <div class="w-20 h-20 mx-auto mb-6 rounded-full border border-gray-200 bg-[#0DAA9C] grid place-items-center shadow-md">
+            <div class="w-20 h-20 mx-auto mb-6 rounded-full border border-gray-200 bg-[#019F98] grid place-items-center shadow-md">
                 <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
             </div>
 
             <span class="paper-tag mb-4">Enrolment Confirmed</span>
-            <h1 class="font-black text-3xl sm:text-4xl tracking-tight mt-2 mb-3" style="color:#0F201E">You're All Set!</h1>
+            <h1 class="font-black text-3xl sm:text-4xl tracking-tight mt-2 mb-3" style="color:#16124B">You're All Set!</h1>
             <p class="font-semibold text-sm sm:text-base max-w-md mx-auto mb-8" style="color:#0F201E80">
-                <b style="color:#0F201E">{{ $enrollment->child->name }}</b> is enrolled in
-                <b style="color:#0F201E">{{ $enrollment->course->title }}</b>. Learning can start right away.
+                <b style="color:#16124B">{{ $enrollment->child->name }}</b> is enrolled in
+                <b style="color:#16124B">{{ $enrollment->course->title }}</b>. Learning can start right away.
             </p>
 
             <div class="max-w-md mx-auto mb-8 rounded-xl border border-gray-200 bg-gray-50 p-6 text-left">
-                <div class="divide-y-2 divide-[#0F201E]/10">
+                <div class="divide-y-2 divide-[#16124B]/10">
                     <div class="flex justify-between items-center py-2.5">
                         <span class="text-xs font-black uppercase tracking-wide" style="color:#0F201E70">Course</span>
-                        <span class="font-black text-sm text-[#0F201E]">{{ $enrollment->course->title }}</span>
+                        <span class="font-black text-sm text-[#16124B]">{{ $enrollment->course->title }}</span>
                     </div>
                     <div class="flex justify-between items-center py-2.5">
                         <span class="text-xs font-black uppercase tracking-wide" style="color:#0F201E70">Student</span>
-                        <span class="font-black text-sm text-[#0F201E]">{{ $enrollment->child->name }}</span>
+                        <span class="font-black text-sm text-[#16124B]">{{ $enrollment->child->name }}</span>
                     </div>
                     <div class="flex justify-between items-center py-2.5">
                         <span class="text-xs font-black uppercase tracking-wide" style="color:#0F201E70">Fee Paid</span>
-                        <span class="font-black text-sm text-[#0F201E]">
+                        <span class="font-black text-sm text-[#16124B]">
                             @if($payment && $payment->status === 'paid')
                                 ₦{{ number_format($payment->amount) }}
                             @else
@@ -49,7 +49,7 @@
                     @endif
                     <div class="flex justify-between items-center py-2.5">
                         <span class="text-xs font-black uppercase tracking-wide" style="color:#0F201E70">Status</span>
-                        <span class="paper-chip bg-[#0DAA9C] text-white">
+                        <span class="paper-chip bg-[#019F98] text-white">
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                             Paid &amp; Active
                         </span>

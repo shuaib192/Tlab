@@ -26,7 +26,7 @@ class ClassReminder extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Upcoming Class Reminder - TLab',
+            subject: 'Upcoming Class Reminder - Teehive',
         );
     }
 

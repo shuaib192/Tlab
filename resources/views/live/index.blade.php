@@ -36,11 +36,11 @@
 
 {{-- Status strip --}}
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-    <div class="card p-4 border-l-4" style="border-left-color:#0DAA9C">
+    <div class="card p-4 border-l-4" style="border-left-color:#019F98">
         <div class="font-display text-2xl font-black text-mint">{{ $counts['live'] }}</div>
         <div class="text-xs font-mono text-cream/50 uppercase tracking-wider">ON AIR</div>
     </div>
-    <div class="card p-4 border-l-4" style="border-left-color:#FFB800">
+    <div class="card p-4 border-l-4" style="border-left-color:#FDA902">
         <div class="font-display text-2xl font-black text-gold">{{ $counts['scheduled'] }}</div>
         <div class="text-xs font-mono text-cream/50 uppercase tracking-wider">STANDBY</div>
     </div>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pricing Plans — TLab')
+@section('title', 'Pricing Plans — Teehive')
 
 @section('content')
 
@@ -8,8 +8,8 @@
 
     {{-- Hero --}}
     <section class="relative pt-36 pb-24 bg-ink overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-green-950/30 via-ink to-indigo-950/30"></div>
-        <div class="absolute top-1/3 left-1/4 w-96 h-96 rounded-full blur-[120px] opacity-20" style="background:#0DAA9C">
+        <div class="absolute inset-0 bg-gradient-to-br from-ink/30 via-ink to-indigo-950/30"></div>
+        <div class="absolute top-1/3 left-1/4 w-96 h-96 rounded-full blur-[120px] opacity-20" style="background:#019F98">
         </div>
         <div class="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-[100px] opacity-15"
             style="background:#7C3AED"></div>
@@ -77,7 +77,7 @@
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
                             </svg>
-                            <span>Welcome kit + TLab journal</span>
+                            <span>Welcome kit + Teehive journal</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor"
@@ -189,7 +189,7 @@
                             <span class="text-4xl font-black text-ink">&#8358;100,000</span>
                             <span class="text-muted font-bold text-sm">/month</span>
                         </div>
-                        <p class="text-xs text-muted font-semibold mt-1">The complete TLab experience</p>
+                        <p class="text-xs text-muted font-semibold mt-1">The complete Teehive experience</p>
                     </div>
                     <ul class="space-y-3 text-sm text-muted flex-1 mb-8">
                         <li class="flex items-start gap-3">
@@ -273,7 +273,7 @@
                         <li class="flex items-start gap-2"><svg class="w-3 h-3 text-primary mt-0.5 flex-shrink-0"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
-                            </svg> TLab T-shirt + journal</li>
+                            </svg> Teehive T-shirt + journal</li>
                         <li class="flex items-start gap-2"><svg class="w-3 h-3 text-primary mt-0.5 flex-shrink-0"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />

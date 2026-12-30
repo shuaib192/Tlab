@@ -23,7 +23,7 @@ class TeacherFeedback extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Message from Teacher - TLab',
+            subject: 'New Message from Teacher - Teehive',
         );
     }
 

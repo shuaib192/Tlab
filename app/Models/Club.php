@@ -19,7 +19,7 @@ class Club extends Model
      * Brand-consistent accent for the club, derived from its stored colour.
      *
      * color_theme holds arbitrary hex values set in the admin, which historically
-     * produced a different palette per club and clashed with the TLab brand. Clubs
+     * produced a different palette per club and clashed with the Teehive brand. Clubs
      * are now grouped into the four brand families instead, so cards stay on-brand
      * while each club keeps a distinct identity.
      */

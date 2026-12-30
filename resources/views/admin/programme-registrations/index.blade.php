@@ -17,7 +17,7 @@
 {{-- Stats --}}
 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
     <div class="card p-5 flex items-start gap-4">
-        <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(13,170,156,0.12);color:#0A7A6E;">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(1,159,152,0.12);color:#00726D;">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
         </div>
         <div>
@@ -28,7 +28,7 @@
     </div>
 
     <div class="card p-5 flex items-start gap-4">
-        <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(13,170,156,0.12);color:#0A7A6E;">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(1,159,152,0.12);color:#00726D;">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
         <div>
@@ -107,7 +107,7 @@
                 <tr class="table-row cursor-pointer" onclick="window.location='{{ route('admin.programme-registrations.show', $registration) }}'">
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-3">
-                            <span class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0" style="background:rgba(13,170,156,0.14);color:#0A7A6E;">
+                            <span class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0" style="background:rgba(1,159,152,0.14);color:#00726D;">
                                 {{ strtoupper(substr($registration->child_name, 0, 1)) }}{{ strtoupper(substr($registration->child_name, strpos($registration->child_name, ' ') ? strpos($registration->child_name, ' ') + 1 : 1, 1)) }}
                             </span>
                             <div>

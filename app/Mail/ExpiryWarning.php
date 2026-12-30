@@ -23,7 +23,7 @@ class ExpiryWarning extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Subscription Expiring Soon - TLab',
+            subject: 'Subscription Expiring Soon - Teehive',
         );
     }
 

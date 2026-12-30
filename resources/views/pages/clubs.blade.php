@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Our STEM Clubs & Programmes — TLab')
+@section('title', 'Our STEM Clubs & Programmes — Teehive')
 
 @section('content')
 
@@ -12,7 +12,7 @@
              alt="African children in STEM class" class="w-full h-full object-cover opacity-90 transition-opacity duration-300"
              fetchpriority="high" decoding="async"
              onload="this.classList.remove('opacity-0')" onerror="this.style.display='none'">
-        <div class="absolute inset-0" style="background:linear-gradient(to top,#0F172A 35%,rgba(15,23,42,0.6) 68%,rgba(15,23,42,0.2) 100%)"></div>
+        <div class="absolute inset-0" style="background:linear-gradient(to top,#16124B 35%,rgba(22,18,75,0.6) 68%,rgba(22,18,75,0.2) 100%)"></div>
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pb-20">
         <span class="inline-block bg-primary/20 text-primary text-xs font-black uppercase tracking-widest px-5 py-2 rounded-full mb-5 reveal">Our Programmes</span>

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Membership Pricing Plans — TLab')
+@section('title', 'Membership Pricing Plans — Teehive')
 
 @section('content')
 
@@ -12,7 +12,7 @@
              alt="African children studying" class="w-full h-full object-cover opacity-90 transition-opacity duration-300"
              fetchpriority="high" decoding="async"
              onload="this.classList.remove('opacity-0')" onerror="this.style.display='none'">
-        <div class="absolute inset-0" style="background:linear-gradient(to top,#0F172A 35%,rgba(15,23,42,0.6) 70%,rgba(15,23,42,0.2) 100%)"></div>
+        <div class="absolute inset-0" style="background:linear-gradient(to top,#16124B 35%,rgba(22,18,75,0.6) 70%,rgba(22,18,75,0.2) 100%)"></div>
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pb-20">
         <span class="inline-block bg-primary/20 text-primary text-xs font-black uppercase tracking-widest px-5 py-2 rounded-full mb-5 reveal">Pricing Plans</span>
@@ -55,7 +55,7 @@
             </div>
 
             {{-- Innovator / Premium - FEATURED --}}
-            <div class="tcard p-8 sm:p-10 flex flex-col border-2 border-primary relative overflow-hidden reveal shadow-2xl" data-delay="80" style="box-shadow:0 24px 80px rgba(13,170,156,0.18)">
+            <div class="tcard p-8 sm:p-10 flex flex-col border-2 border-primary relative overflow-hidden reveal shadow-2xl" data-delay="80" style="box-shadow:0 24px 80px rgba(1,159,152,0.18)">
                 <div class="absolute top-0 right-0 bg-primary text-white text-[0.58rem] font-black uppercase tracking-wider px-6 py-2 rounded-bl-2xl">
                     Best Value
                 </div>
@@ -68,7 +68,7 @@
                         <span class="text-muted font-bold text-xs mb-2">/ quarter</span>
                     </div>
                     <div class="space-y-4 pt-4 border-t border-gray-100">
-                        @foreach(['All 4 STEM Clubs Included','All Live Sessions + Recordings','Fast-Track Rank Promotions','Priority Feedback & Grading','Printed Certificates & Pins','TLab Hackathons & Contests'] as $f)
+                        @foreach(['All 4 STEM Clubs Included','All Live Sessions + Recordings','Fast-Track Rank Promotions','Priority Feedback & Grading','Printed Certificates & Pins','Teehive Hackathons & Contests'] as $f)
                         <div class="flex items-center gap-3">
                             <svg class="w-4 h-4 text-violet flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
                             <span class="text-muted font-semibold text-xs">{{ $f }}</span>
@@ -113,7 +113,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
             @foreach([
-                ['M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z','#0DAA9C','COPPA & GDPR-K Compliant','No data selling. No ads. Ever.'],
+                ['M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z','#019F98','COPPA & GDPR-K Compliant','No data selling. No ads. Ever.'],
                 ['M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z','#2563EB','Secure Paystack Payments','Local bank cards fully supported.'],
                 ['M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15','#7C3AED','Cancel Anytime','No lock-in. Switch or cancel freely.'],
             ] as [$icon,$color,$title,$sub])

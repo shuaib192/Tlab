@@ -18,7 +18,7 @@ class ContactMessageReceived extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: '[TLab enquiry] '.$this->contactMessage->subject,
+            subject: '[Teehive enquiry] '.$this->contactMessage->subject,
             replyTo: [$this->contactMessage->email],
         );
     }

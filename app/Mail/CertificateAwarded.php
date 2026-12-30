@@ -23,7 +23,7 @@ class CertificateAwarded extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Certificate Awarded - TLab',
+            subject: 'Certificate Awarded - Teehive',
         );
     }
 

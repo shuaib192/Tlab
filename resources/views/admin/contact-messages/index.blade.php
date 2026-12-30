@@ -30,7 +30,7 @@
         <a href="{{ route('admin.contact-messages.show', $message) }}"
            class="flex items-start gap-4 p-5 border-b border-cream/10 last:border-0 hover:bg-cream/5 transition-colors">
             <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 font-black"
-                 style="background:rgba(13,170,156,0.12);color:#0A7A6E;">
+                 style="background:rgba(1,159,152,0.12);color:#00726D;">
                 {{ strtoupper(substr($message->name, 0, 1)) }}
             </div>
             <div class="flex-1 min-w-0">

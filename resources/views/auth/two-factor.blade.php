@@ -17,12 +17,12 @@
 
     {{-- ── Left Panel ── --}}
     <div class="hidden lg:flex flex-col justify-between w-[48%] relative overflow-hidden p-14"
-         style="background:linear-gradient(145deg,#052e16 0%,#062F2A 55%,#0DAA9C 100%)">
+         style="background:linear-gradient(145deg,#16124B 0%,#221D66 55%,#019F98 100%)">
 
         <div class="absolute w-[500px] h-[500px] rounded-full blur-[80px] opacity-20 -top-32 -left-32" style="background:#5BEBDB"></div>
 
         <div class="relative z-10">
-            <img src="/images/tlab-logo-white.png" alt="TLab" class="h-11 w-auto">
+            <img src="/images/teehive-logo-teal.png" alt="Teehive" class="h-8 w-auto">
             <p class="text-white/40 text-sm font-semibold mt-2">by Edfrica</p>
         </div>
 
@@ -46,7 +46,7 @@
         <div class="w-full max-w-[420px] py-8">
 
             <div class="lg:hidden mb-10">
-                <img src="/images/tlab-logo-color.png" alt="TLab" class="h-10 w-auto">
+                <img src="/images/teehive-logo-navy.png" alt="Teehive" class="h-7 w-auto">
             </div>
 
             <h1 class="font-black text-3xl sm:text-4xl text-ink mb-1.5 leading-tight">Check your inbox</h1>

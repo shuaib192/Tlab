@@ -22,7 +22,7 @@
         .certificate {
             width: 900px;
             background: white;
-            border: 12px solid #0DAA9C;
+            border: 12px solid #019F98;
             border-radius: 24px;
             padding: 50px 60px;
             position: relative;
@@ -32,7 +32,7 @@
             content: '';
             position: absolute;
             top: 20px; left: 20px; right: 20px; bottom: 20px;
-            border: 2px solid #0DAA9C20;
+            border: 2px solid #019F9820;
             border-radius: 16px;
             pointer-events: none;
         }
@@ -44,13 +44,13 @@
             font-size: 14px;
             text-transform: uppercase;
             letter-spacing: 4px;
-            color: #0DAA9C;
+            color: #019F98;
             margin: 0 0 5px;
         }
         .header h2 {
             font-size: 36px;
             font-weight: 900;
-            color: #0F172A;
+            color: #16124B;
             margin: 0;
         }
         .header .subtitle {
@@ -72,7 +72,7 @@
         .body .child-name {
             font-size: 42px;
             font-weight: 900;
-            color: #0F172A;
+            color: #16124B;
             margin: 0 0 5px;
         }
         .body .for-text {
@@ -83,7 +83,7 @@
         .body .course-name {
             font-size: 28px;
             font-weight: 700;
-            color: #0DAA9C;
+            color: #019F98;
             margin: 0 0 20px;
         }
         .body .details {
@@ -104,7 +104,7 @@
         .body .details .value {
             font-size: 16px;
             font-weight: 700;
-            color: #0F172A;
+            color: #16124B;
             margin-top: 2px;
         }
         .footer {
@@ -132,12 +132,12 @@
             color: #94a3b8;
         }
         .footer .id strong {
-            color: #0F172A;
+            color: #16124B;
         }
         .seal {
             width: 60px;
             height: 60px;
-            background: #0DAA9C;
+            background: #019F98;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -153,7 +153,7 @@
     <div class="certificate-wrapper">
         <div class="certificate">
             <div class="header">
-                <h1>TLab by Edfrica</h1>
+                <h1>Teehive by Edfrica</h1>
                 <h2>Certificate of Completion</h2>
                 <div class="subtitle">Awarded for successful course completion</div>
             </div>
@@ -184,7 +184,7 @@
             <div class="footer">
                 <div>
                     <div class="seal">T</div>
-                    <div style="font-size:10px;color:#0DAA9C;font-weight:700;margin-top:4px;text-align:center">TLab</div>
+                    <div style="font-size:10px;color:#019F98;font-weight:700;margin-top:4px;text-align:center">Teehive</div>
                 </div>
                 <div class="qr">
                     <img src="data:image/svg+xml;base64,{{ $qrCode }}" alt="QR Code">

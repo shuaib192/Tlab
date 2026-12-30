@@ -11,7 +11,7 @@
 <div class="card p-6 sm:p-8">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
         <div class="flex items-center gap-4">
-            <span class="w-12 h-12 rounded-full flex items-center justify-center font-black text-base flex-shrink-0" style="background:rgba(13,170,156,0.14);color:#0A7A6E;">
+            <span class="w-12 h-12 rounded-full flex items-center justify-center font-black text-base flex-shrink-0" style="background:rgba(1,159,152,0.14);color:#00726D;">
                 {{ strtoupper(substr($programmeRegistration->child_name, 0, 1)) }}
             </span>
             <div>

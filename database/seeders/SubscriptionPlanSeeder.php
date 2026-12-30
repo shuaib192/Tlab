@@ -13,7 +13,7 @@ class SubscriptionPlanSeeder extends Seeder
             [
                 'name' => 'Explorer',
                 'slug' => 'explorer',
-                'description' => '1 club of your choice. Perfect for trying TLab.',
+                'description' => '1 club of your choice. Perfect for trying Teehive.',
                 'price' => 30000,
                 'interval' => 'monthly',
                 'max_children' => 1,
@@ -37,7 +37,7 @@ class SubscriptionPlanSeeder extends Seeder
             [
                 'name' => 'All-Access',
                 'slug' => 'all-access',
-                'description' => 'All 4 clubs. The complete TLab experience.',
+                'description' => 'All 4 clubs. The complete Teehive experience.',
                 'price' => 100000,
                 'interval' => 'monthly',
                 'max_children' => 4,

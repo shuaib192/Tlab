@@ -13,14 +13,14 @@
              alt="African children learning robotics" class="w-full h-full object-cover opacity-25"
              fetchpriority="high" decoding="async"
              onload="this.classList.remove('opacity-0')" onerror="this.style.display='none'">
-        <div class="absolute inset-0" style="background:linear-gradient(100deg,#0F172A 45%,rgba(15,23,42,0.6) 75%,transparent 100%)"></div>
+        <div class="absolute inset-0" style="background:linear-gradient(100deg,#16124B 45%,rgba(22,18,75,0.6) 75%,transparent 100%)"></div>
     </div>
     <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 w-full py-24">
         <div class="max-w-2xl">
             @if(isset($slides) && $slides->count() > 0)
                 {{-- Floating Interactive Announcement Carousel --}}
                 <div class="mb-8 relative z-20 reveal max-w-md">
-                    <div class="relative overflow-hidden rounded-xl border-2 border-mint/30 bg-[#0B1220]/90 backdrop-blur-md shadow-[0_0_0_1px_rgba(13,170,156,0.12),0_16px_40px_rgba(0,0,0,0.55)]">
+                    <div class="relative overflow-hidden rounded-xl border-2 border-mint/30 bg-[#0B1220]/90 backdrop-blur-md shadow-[0_0_0_1px_rgba(1,159,152,0.12),0_16px_40px_rgba(0,0,0,0.55)]">
                         <div class="flex items-center gap-2 px-4 py-2 border-b border-mint/20 bg-mint/10">
                             <span class="inline-block w-1.5 h-1.5 rounded-full bg-mint"></span>
                             <span class="text-[9px] font-black uppercase tracking-[0.25em] text-mint font-mono">// Announcements //</span>
@@ -78,8 +78,8 @@
             <div class="section-tag text-mint mb-5 reveal">&gt; AFRICA'S LEADING STEM PLATFORM FOR KIDS</div>
             <h1 class="font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white leading-[1.08] mb-6 reveal">
                 Where Kids<br>
-                <span style="color:#0DAA9C;text-shadow:0 0 22px rgba(13,170,156,0.55)">Learn</span>,<br>
-                <span style="color:#FFB800;text-shadow:0 0 22px rgba(255,184,0,0.55)">Build</span> &amp;<br>
+                <span style="color:#019F98;text-shadow:0 0 22px rgba(1,159,152,0.55)">Learn</span>,<br>
+                <span style="color:#FDA902;text-shadow:0 0 22px rgba(253,169,2,0.55)">Build</span> &amp;<br>
                 <span style="color:#FF5C4D;text-shadow:0 0 22px rgba(255,92,77,0.55)">Lead</span>.
             </h1>
             <p class="text-white/70 font-semibold text-lg leading-relaxed mb-10 max-w-xl reveal">
@@ -115,7 +115,7 @@
 <section class="py-14" style="background:#111827">
     <div class="max-w-5xl mx-auto px-6">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            @foreach([['500+','Active Learners','#0DAA9C'],['4','STEM Clubs','#FFB800'],['16+','Courses','#FF5C4D'],['5','Rank Levels','#4DC3FF']] as [$n,$l,$c])
+            @foreach([['500+','Active Learners','#019F98'],['4','STEM Clubs','#FDA902'],['16+','Courses','#FF5C4D'],['5','Rank Levels','#4DC3FF']] as [$n,$l,$c])
             <div class="reveal">
                 <div class="font-black text-4xl sm:text-5xl mb-1" style="color:{{ $c }}">{{ $n }}</div>
                 <div class="text-white/50 font-semibold text-sm">{{ $l }}</div>
@@ -135,7 +135,7 @@
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
             @foreach([
-                ['STEM Club',    'linear-gradient(135deg,rgba(5,46,22,0.95),rgba(20,83,45,0.95),rgba(13,170,156,0.9))', '#5BEBDB', 'Ages 7–18',    'Most Popular', 'Python, Robotics, Scratch & Science. Kids build real things.', ['Python','Robotics','Scratch','Science Lab'], 'stem-club', '/images/club-stem.jpg'],
+                ['STEM Club',    'linear-gradient(135deg,rgba(22,18,75,0.95),rgba(20,83,45,0.95),rgba(1,159,152,0.9))', '#5BEBDB', 'Ages 7–18',    'Most Popular', 'Python, Robotics, Scratch & Science. Kids build real things.', ['Python','Robotics','Scratch','Science Lab'], 'stem-club', '/images/club-stem.jpg'],
                 ['Brain Club',   'linear-gradient(135deg,rgba(30,27,75,0.95),rgba(29,78,216,0.95),rgba(59,130,246,0.9))', '#93c5fd', 'Ages 5–18',   '', 'Math Olympiad, logic puzzles, strategy & games that sharpen young minds.', ['Math Olympiad','Logic','Chess','IQ Training','Memory Games','Pattern Match','Number Puzzles'], 'brain-club', '/images/club-brain.jpg'],
                 ['Art & Craft',  'linear-gradient(135deg,rgba(67,20,7,0.95),rgba(194,75,28,0.95),rgba(249,115,22,0.9))', '#fdba74', 'Ages 3–18', 'Great for Beginners', 'Digital design, Lego storytelling, animation & creative expression.', ['Canva','Animation','Illustration','Storytelling'], 'art-craft', '/images/club-art.jpg'],
                 ['Leadership',   'linear-gradient(135deg,rgba(46,16,101,0.95),rgba(109,40,217,0.95),rgba(168,85,247,0.9))', '#d8b4fe', 'Ages 8–18',   '', 'Debate, entrepreneurship & public speaking for tomorrow\'s leaders.', ['Debate','Public Speaking','Entrepreneurship','Confidence'], 'leadership', '/images/club-leadership.jpg'],
@@ -181,7 +181,7 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             @foreach([
-                ['01','#0DAA9C','#F0FBFA','Create Parent Account','Sign up. Your account manages all your children from one secure dashboard.'],
+                ['01','#019F98','#F0FBFA','Create Parent Account','Sign up. Your account manages all your children from one secure dashboard.'],
                 ['02','#2563EB','#EFF6FF','Add Child Profiles','Create individual profiles with interests, age and a security PIN for each child.'],
                 ['03','#7C3AED','#F5F3FF','Kids Earn XP &amp; Rank Up','Children complete sessions, earn XP, climb 5 ranks and unlock achievements.'],
             ] as [$step,$color,$bg,$title,$desc])
@@ -209,8 +209,8 @@
             @php
             $faqs = [
                 ['How do I enrol my child?', 'Create a parent account, add your child\'s profile, select a club and complete enrolment. It takes less than 5 minutes.'],
-                ['What age groups does TLab cater to?', 'TLab is designed for children aged 3 to 15. Each club has its own age-appropriate curriculum and pace.'],
-                ['Is TLab safe for my child?', 'Absolutely. TLab is fully COPPA and GDPR-K compliant. There are no ads, no data selling, and parents control all access.'],
+                ['What age groups does Teehive cater to?', 'Teehive is designed for children aged 3 to 15. Each club has its own age-appropriate curriculum and pace.'],
+                ['Is Teehive safe for my child?', 'Absolutely. Teehive is fully COPPA and GDPR-K compliant. There are no ads, no data selling, and parents control all access.'],
                 ['What is the XP and ranking system?', 'Children earn XP points for attending sessions, completing challenges and helping peers. They progress through 5 ranks: Explorer, Innovator, Builder, Creator, and Master Inventor.'],
                 ['Can I manage multiple children under one account?', 'Yes! One parent account can have unlimited child profiles, each with their own dashboard, XP, and course enrolments.'],
                 ['What if my child wants to switch clubs?', 'Children can be enrolled in multiple clubs simultaneously. Contact admissions for any changes to active enrolments.'],
@@ -233,11 +233,11 @@
 </section>
 
 {{-- CTA --}}
-<section class="py-28 px-6 text-center" style="background:#0F172A">
+<section class="py-28 px-6 text-center" style="background:#16124B">
     <div class="max-w-3xl mx-auto">
         <span class="inline-block bg-primary/20 text-primary text-xs font-black uppercase tracking-widest px-5 py-2 rounded-full mb-6 reveal">Get Started Today</span>
         <h2 class="font-black text-4xl sm:text-5xl text-white mb-5 reveal">Give Your Child a Head Start</h2>
-        <p class="text-white/60 font-semibold text-lg mb-10 reveal">Join hundreds of African families already using TLab to build the next generation of innovators.</p>
+        <p class="text-white/60 font-semibold text-lg mb-10 reveal">Join hundreds of African families already using Teehive to build the next generation of innovators.</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
             <a href="{{ route('register') }}" class="btn-hero !px-10">Enrol Today</a>
             <a href="#faq" class="btn-outline !border-white/30 !text-white hover:!border-white">Read the FAQ</a>

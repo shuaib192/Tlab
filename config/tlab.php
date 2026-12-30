@@ -4,7 +4,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | TLab Enquiry Delivery
+    | Teehive Enquiry Delivery
     |--------------------------------------------------------------------------
     |
     | Where contact-form submissions are delivered. Kept in config rather than
@@ -14,6 +14,6 @@ return [
 
     'admin_email' => env('TLAB_ADMIN_EMAIL', 'tlabadmin@edfrica.org'),
 
-    'admin_name' => env('TLAB_ADMIN_NAME', 'TLab Admin'),
+    'admin_name' => env('TLAB_ADMIN_NAME', 'Teehive Admin'),
 
 ];

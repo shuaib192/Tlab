@@ -10,14 +10,14 @@
 
         <div class="relative rounded-[2rem] border-[3px] border-cream/20 bg-panel/90 backdrop-blur-md hard-shadow p-7 sm:p-8">
             <div class="text-center mb-7">
-                <img src="/images/tlab-logo-white.png" alt="TLab" class="h-16 w-auto mx-auto mb-3 tlab-logo bounce-in">
-                <div class="museum text-cream/45 mb-3">// TLAB KIDS DECK //</div>
+                <img src="/images/teehive-logo-teal.png" alt="Teehive" class="h-10 w-auto mx-auto mb-3 bounce-in">
+                <div class="museum text-cream/45 mb-3">// TEEHIVE KIDS DECK //</div>
                 <h1 class="font-display font-extrabold text-2xl text-cream">Welcome Back, Explorer!</h1>
                 <p class="text-cream/50 text-sm font-bold mt-1">Enter your username + secret PIN to board</p>
             </div>
 
             @if(session('success'))
-                <div class="mb-4 px-5 py-3.5 rounded-2xl text-sm font-black text-space border-2 border-space shadow-[3px_3px_0_#0a0718]" style="background:#4DFFA2">
+                <div class="mb-4 px-5 py-3.5 rounded-2xl text-sm font-black text-space border-2 border-space shadow-[3px_3px_0_#0a0718]" style="background:#26C4BB">
                     <span class="inline-block mr-1.5 align-[-2px]" aria-hidden="true">✓</span>{{ session('success') }}
                 </div>
             @endif

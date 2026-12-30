@@ -1,5 +1,5 @@
 <style>
-    .brand-page { background-color: #F7FAFA; color: #0F201E; }
+    .brand-page { background-color: #F7FAFA; color: #16124B; }
     .brand-card {
         background: #FFFFFF;
         border: 1px solid #E3EBEA;
@@ -16,13 +16,13 @@
         font-size: .7rem;
         letter-spacing: .24em;
         text-transform: uppercase;
-        color: #0A7A6E;
+        color: #00726D;
     }
     .brand-tag {
         display: inline-flex;
         align-items: center;
         gap: .4rem;
-        background: #0DAA9C;
+        background: #019F98;
         color: #fff;
         font-weight: 800;
         font-size: .66rem;
@@ -41,8 +41,8 @@
         text-transform: uppercase;
         padding: .32rem .72rem;
         border-radius: 999px;
-        background: rgba(13, 170, 156, .1);
-        color: #0A7A6E;
+        background: rgba(1, 159, 152, .1);
+        color: #00726D;
     }
     .brand-pill {
         display: inline-flex;
@@ -63,7 +63,7 @@
         align-items: center;
         justify-content: center;
         gap: .5rem;
-        background: #0DAA9C;
+        background: #019F98;
         color: #fff;
         font-weight: 800;
         font-size: .85rem;
@@ -71,17 +71,17 @@
         letter-spacing: .08em;
         padding: .9rem 1.5rem;
         border-radius: 12px;
-        border: 1px solid #0DAA9C;
+        border: 1px solid #019F98;
         transition: background .15s ease, transform .15s ease, border-color .15s ease;
     }
-    .brand-btn:hover { background: #0A9184; border-color: #0A9184; }
+    .brand-btn:hover { background: #00857F; border-color: #00857F; }
     .brand-btn:active { transform: translateY(1px); }
-    .brand-btn.soft { background: #fff; color: #0F201E; border-color: #DDE4E3; }
+    .brand-btn.soft { background: #fff; color: #16124B; border-color: #DDE4E3; }
     .brand-btn.soft:hover { background: #F1F5F4; border-color: #CFE3E0; }
     .brand-title {
         font-weight: 900;
         letter-spacing: -.02em;
-        color: #0F201E;
+        color: #16124B;
         line-height: 1.05;
     }
     .brand-node {
@@ -94,8 +94,8 @@
         place-items: center;
         font-weight: 900;
         font-size: .85rem;
-        color: #0F201E;
+        color: #16124B;
         flex-shrink: 0;
     }
-    .brand-node.on { background: #0DAA9C; border-color: #0DAA9C; color: #fff; }
+    .brand-node.on { background: #019F98; border-color: #019F98; color: #fff; }
 </style>

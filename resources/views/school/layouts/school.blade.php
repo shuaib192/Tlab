@@ -5,54 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @include('partials.analytics')
-    <title>@yield('title', 'School Portal — TLab')</title>
+    <title>@yield('title', 'School Portal — Teehive')</title>
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/manrope.css">
 
     <link rel="preload" href="/css/tlab.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/css/tlab.css"></noscript>
     <style>
         html {
-            --c-ink: 8 13 10;
+            --c-ink: 22 18 75;
             --c-cream: 250 245 232;
-            --c-mint: 13 170 156;
-            --c-primary: 13 170 156;
-            --c-gold: 212 162 36;
+            --c-mint: 1 159 152;
+            --c-primary: 1 159 152;
+            --c-gold: 253 169 2;
             --c-amber: 217 119 6;
             --c-coral: 239 68 68;
             --c-terra: 194 75 30;
             --c-violet: 107 63 160;
             --c-accent: 124 58 237;
             --c-sky: 46 139 192;
-            --c-panel: 15 22 18;
-            --c-surface: 20 26 22;
-            --font-sans: 'Outfit', sans-serif;
-            --font-display: 'Syne', sans-serif;
+            --c-panel: 32 27 96;
+            --c-surface: 42 37 112;
+            --font-sans: 'Manrope', sans-serif;
+            --font-display: 'Manrope', sans-serif;
         }
     </style>
 
     <style>
-        body { background:#080D0A; color:#FAF5E8; font-family:'Outfit',sans-serif; }
-        .sidebar { width:256px; min-height:100vh; background:#0F1612; border-right:1px solid rgba(250,245,232,0.06); flex-shrink:0; }
+        body { background:#16124B; color:#FAF5E8; font-family:'Manrope',sans-serif; }
+        .sidebar { width:256px; min-height:100vh; background:#16124B; border-right:1px solid rgba(250,245,232,0.06); flex-shrink:0; }
         .sidebar-link { display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:10px; font-weight:600; font-size:0.875rem; color:rgba(250,245,232,0.55); transition:all 0.15s; }
         .sidebar-link:hover { color:#FAF5E8; background:rgba(250,245,232,0.06); }
-        .sidebar-link.active { color:#FAF5E8; background:rgba(78,153,102,0.15); border-left:3px solid #4E9966; }
+        .sidebar-link.active { color:#FAF5E8; background:rgba(1,159,152,0.15); border-left:3px solid #019F98; }
         .sidebar-section { font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:rgba(250,245,232,0.25); padding:16px 16px 6px; }
         .glass { background:rgba(250,245,232,0.03); border:1px solid rgba(250,245,232,0.07); }
-        .card { background:#141A16; border:1px solid rgba(250,245,232,0.07); border-radius:16px; }
-        .btn-primary { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.875rem; color:#fff; background:linear-gradient(135deg,#4E9966,#2a6e44); transition:all 0.15s; }
+        .card { background:#201B60; border:1px solid rgba(250,245,232,0.07); border-radius:16px; }
+        .btn-primary { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.875rem; color:#fff; background:linear-gradient(135deg,#019F98,#00726D); transition:all 0.15s; }
         .btn-primary:hover { opacity:0.9; transform:scale(1.02); }
         .btn-secondary { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.875rem; color:rgba(250,245,232,0.7); background:rgba(250,245,232,0.06); border:1px solid rgba(250,245,232,0.1); transition:all 0.15s; }
         .btn-secondary:hover { color:#FAF5E8; background:rgba(250,245,232,0.1); }
         .btn-danger { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:8px; font-weight:600; font-size:0.8rem; color:#C24B1E; background:rgba(194,75,30,0.1); border:1px solid rgba(194,75,30,0.25); transition:all 0.15s; }
         .btn-danger:hover { background:rgba(194,75,30,0.2); }
         .badge { display:inline-flex; padding:3px 10px; border-radius:999px; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
-        .badge-green  { background:rgba(78,153,102,0.15); color:#4E9966; border:1px solid rgba(78,153,102,0.3); }
-        .badge-gold   { background:rgba(212,162,36,0.15); color:#D4A224; border:1px solid rgba(212,162,36,0.3); }
+        .badge-green  { background:rgba(1,159,152,0.15); color:#019F98; border:1px solid rgba(1,159,152,0.3); }
+        .badge-gold   { background:rgba(212,162,36,0.15); color:#FDA902; border:1px solid rgba(212,162,36,0.3); }
         .badge-red    { background:rgba(194,75,30,0.15);  color:#C24B1E; border:1px solid rgba(194,75,30,0.3); }
         .badge-gray   { background:rgba(250,245,232,0.07); color:rgba(250,245,232,0.5); border:1px solid rgba(250,245,232,0.1); }
-        .flash-success { padding:12px 18px; border-radius:10px; background:rgba(78,153,102,0.12); border:1px solid rgba(78,153,102,0.35); color:#4E9966; font-weight:600; margin-bottom:20px; }
+        .flash-success { padding:12px 18px; border-radius:10px; background:rgba(1,159,152,0.12); border:1px solid rgba(1,159,152,0.35); color:#019F98; font-weight:600; margin-bottom:20px; }
         .flash-error   { padding:12px 18px; border-radius:10px; background:rgba(194,75,30,0.12); border:1px solid rgba(194,75,30,0.35); color:#C24B1E; font-weight:600; margin-bottom:20px; }
         .flash { padding:12px 18px; border-radius:10px; font-weight:600; margin-bottom:20px; }
         .flash-success.flash, .flash-error.flash, .flash.flash-success, .flash.flash-error { margin-bottom:0; }
@@ -76,7 +76,7 @@
     <aside id="sidebar" class="fixed lg:relative z-40 sidebar flex flex-col">
         <!-- Logo -->
         <div class="px-5 py-6 border-b border-white/5">
-            <img src="/images/tlab-logo-white.png" alt="TLab" class="h-7 w-auto">
+            <img src="/images/teehive-logo-teal.png" alt="Teehive" class="h-6 w-auto">
             <div class="text-xs text-cream/40 font-semibold mt-1">School Portal</div>
         </div>
 
@@ -148,7 +148,7 @@
             <button onclick="openSidebar()" class="p-2 rounded-lg glass">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
-            <div class="font-display font-bold text-sm">TLab School</div>
+            <div class="font-display font-bold text-sm">Teehive School</div>
             <div class="w-9"></div>
         </div>
 

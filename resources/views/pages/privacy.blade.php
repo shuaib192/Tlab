@@ -7,7 +7,7 @@
         <p class="font-semibold">Last Updated: June 2026</p>
 
         <h2 class="text-ink font-black text-xl mt-8">1. Introduction</h2>
-        <p>TLab by Edfrica ("we," "our," or "us") is committed to protecting the privacy of children and their families. This Privacy Policy explains how we collect, use, and safeguard personal information in compliance with:</p>
+        <p>Teehive by Edfrica ("we," "our," or "us") is committed to protecting the privacy of children and their families. This Privacy Policy explains how we collect, use, and safeguard personal information in compliance with:</p>
         <ul class="list-disc pl-6 space-y-1">
             <li><strong>COPPA</strong> (Children's Online Privacy Protection Act)</li>
             <li><strong>GDPR-K</strong> (General Data Protection Regulation for children)</li>

@@ -11,8 +11,8 @@
     @endpush
     {{-- Back Home --}}
     <a href="{{ route('home') }}"
-        class="fixed top-5 left-5 z-50 flex items-center gap-2 text-xs font-black tracking-wider uppercase px-4 py-2 rounded-full"
-        style="background:rgba(5,46,22,0.7);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7)">
+        class="fixed top-5 right-5 z-50 flex items-center gap-2 text-xs font-black tracking-wider uppercase px-4 py-2 rounded-full"
+        style="background:#16124B;color:#fff">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
         </svg>
@@ -29,7 +29,7 @@
             <div class="absolute w-80 h-80 rounded-full blur-3xl opacity-15 bottom-20 right-10" style="background:#a855f7">
             </div>
             <div class="relative z-10">
-                <img src="/images/tlab-logo-white.png" alt="TLab" class="h-10 w-auto">
+                <img src="/images/teehive-logo-teal.png" alt="Teehive" class="h-7 w-auto">
             </div>
             <div class="relative z-10">
                 <h2 class="font-black text-5xl text-white leading-[1.1] mb-8">
@@ -67,7 +67,7 @@
         <div class="flex-1 flex items-center justify-center p-6 sm:p-12 bg-white overflow-y-auto">
             <div class="w-full max-w-md py-8 register-container form-fade">
                 <div class="lg:hidden mb-8">
-                    <img src="/images/tlab-logo-color.png" alt="TLab" class="h-9 w-auto">
+                    <img src="/images/teehive-logo-navy.png" alt="Teehive" class="h-7 w-auto">
                 </div>
                 <h1 class="font-black text-3xl sm:text-4xl text-ink mb-1.5">Create your account</h1>
                 <p class="text-muted font-semibold text-sm mb-8">Join as a parent and manage your child's learning.</p>
@@ -124,7 +124,7 @@
                         <input type="checkbox" name="terms" id="terms" required
                             class="mt-1 w-4 h-4 accent-primary flex-shrink-0">
                         <label for="terms" class="text-xs font-semibold text-muted leading-relaxed">
-                            I agree to TLab's <a href="#" class="text-primary font-black hover:underline">Terms of
+                            I agree to Teehive's <a href="#" class="text-primary font-black hover:underline">Terms of
                                 Service</a> and <a href="#" class="text-primary font-black hover:underline">Privacy
                                 Policy</a>.
                         </label>

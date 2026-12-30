@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Registration Received')
-@section('description', 'Your registration for the TLab Foundational Skills Programme has been received.')
+@section('description', 'Your registration for the Teehive Foundational Skills Programme has been received.')
 
 @section('content')
     <div class="min-h-screen bg-white text-ink font-sans flex flex-col">
@@ -9,7 +9,7 @@
         <nav class="sticky top-0 z-50 border-b border-gray-100 bg-white">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
                 <a href="{{ route('home') }}" class="flex items-center gap-2">
-                    <img src="/images/tlab-logo-black.png" alt="TLab" class="h-8 w-auto">
+                    <img src="/images/teehive-logo-navy.png" alt="Teehive" class="h-6 w-auto">
                 </a>
                 <a href="{{ route('home') }}" class="text-sm font-bold text-muted hover:text-ink">Back to Home</a>
             </div>
@@ -18,8 +18,8 @@
         <section class="flex-1 flex items-center justify-center py-16 px-4 sm:px-6">
             <div class="max-w-xl w-full text-center">
                 <div
-                    class="mx-auto w-16 h-16 rounded-full bg-green-50 border-2 border-green-600 flex items-center justify-center mb-6">
-                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    class="mx-auto w-16 h-16 rounded-full bg-teal-50 border-2 border-primary flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                     </svg>
                 </div>
@@ -61,7 +61,7 @@
 
         <footer class="border-t border-gray-100 py-10">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-                <p class="text-xs text-muted">TLab by Edfrica · <a href="mailto:tlabadmin@edfrica.org"
+                <p class="text-xs text-muted">Teehive by Edfrica · <a href="mailto:tlabadmin@edfrica.org"
                         class="hover:text-ink">tlabadmin@edfrica.org</a></p>
             </div>
         </footer>

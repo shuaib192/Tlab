@@ -77,7 +77,7 @@
                             <div class="font-bold text-sm text-ink">{{ $sub->plan->name ?? 'Unknown Plan' }}</div>
                             <div class="text-xs text-muted">{{ $sub->starts_at->format('M j, Y') }} - {{ $sub->ends_at?->format('M j, Y') ?? 'N/A' }}</div>
                         </div>
-                        <span class="text-xs font-bold px-3 py-1.5 rounded-lg" style="background:{{ $sub->status === 'active' ? '#F0FBFA' : '#F9FAFB' }};color:{{ $sub->status === 'active' ? '#0DAA9C' : '#9CA3AF' }}">
+                        <span class="text-xs font-bold px-3 py-1.5 rounded-lg" style="background:{{ $sub->status === 'active' ? '#F0FBFA' : '#F9FAFB' }};color:{{ $sub->status === 'active' ? '#019F98' : '#9CA3AF' }}">
                             {{ ucfirst($sub->status) }}
                         </span>
                     </div>

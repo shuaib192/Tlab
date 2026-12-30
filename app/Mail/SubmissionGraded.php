@@ -23,7 +23,7 @@ class SubmissionGraded extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Assignment Graded - TLab',
+            subject: 'Assignment Graded - Teehive',
         );
     }
 

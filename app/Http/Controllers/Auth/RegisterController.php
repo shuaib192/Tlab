@@ -59,7 +59,7 @@ class RegisterController extends Controller
 
                 Auth::login($user);
 
-                return redirect()->route('parent.dashboard')->with('success', 'Welcome to TLab!');
+                return redirect()->route('parent.dashboard')->with('success', 'Welcome to Teehive!');
             }
 
             // Auth server rejected the registration — show their error
@@ -91,7 +91,7 @@ class RegisterController extends Controller
 
             Auth::login($user);
 
-            return redirect()->route('parent.dashboard')->with('success', 'Welcome to TLab!');
+            return redirect()->route('parent.dashboard')->with('success', 'Welcome to Teehive!');
         } catch (\Exception $e) {
             \Illuminate\Support\Facades\Log::error('Registration error', [
                 'email' => $request->email,

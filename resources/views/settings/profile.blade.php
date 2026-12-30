@@ -24,7 +24,7 @@
                  class="w-16 h-16 rounded-full object-cover" style="border:2px solid rgba(79,70,229,0.25)">
         @else
             <div class="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold"
-                 style="background:rgba(79,70,229,0.12);border:1px solid rgba(79,70,229,0.3);color:#4F46E5">
+                 style="background:rgba(79,70,229,0.12);border:1px solid rgba(79,70,229,0.3);color:#00726D">
                 {{ strtoupper(substr(auth()->user()->name ?? 'T', 0, 1)) }}
             </div>
         @endif

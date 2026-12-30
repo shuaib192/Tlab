@@ -21,7 +21,7 @@ class SteamProgramSeeder extends Seeder
                 'accent_color' => '#052E16',
                 'gradient' => 'linear-gradient(135deg,#052E16 0%,#064e3b 50%,#00FF88 100%)',
                 'icon_svg' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>',
-                'description' => 'Science at TLab isn’t dusty textbooks—it is a rogue bio-physical exploration unit. From inspecting pond water monsters under digital microscopes to synthesizing plant hydrogels and modeling orbital mechanics, children learn to challenge every assumption and demand physical proof.',
+                'description' => 'Science at Teehive isn’t dusty textbooks—it is a rogue bio-physical exploration unit. From inspecting pond water monsters under digital microscopes to synthesizing plant hydrogels and modeling orbital mechanics, children learn to challenge every assumption and demand physical proof.',
                 'what_learn' => [
                     'Microbiology & cellular anatomy',
                     'Chemical reactions & crystal synthesis',
@@ -118,7 +118,7 @@ class SteamProgramSeeder extends Seeder
                 'accent_color' => '#021B2B',
                 'gradient' => 'linear-gradient(135deg,#021B2B 0%,#083344 50%,#00E5FF 100%)',
                 'icon_svg' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
-                'description' => 'From drag-and-drop spatial algorithms for 4-year-olds to building custom neural networks and automated cyber defenses by age 16. Technology at TLab is never passive screen consumption—it is pure creator sorcery.',
+                'description' => 'From drag-and-drop spatial algorithms for 4-year-olds to building custom neural networks and automated cyber defenses by age 16. Technology at Teehive is never passive screen consumption—it is pure creator sorcery.',
                 'what_learn' => [
                     'Algorithmic decomposition & computational logic',
                     'Block-based logic (Scratch, Blockly, MakeCode)',
@@ -325,7 +325,7 @@ class SteamProgramSeeder extends Seeder
                     'Assemble an industry-standard digital creative portfolio',
                     'Sculpt and rig animated 3D assets ready for game engines',
                     'Prototype clickable app interfaces validated with real users',
-                    'Exhibit kinetic media installations at TLab annual showcase',
+                    'Exhibit kinetic media installations at Teehive annual showcase',
                     'Publish digital storybooks and animated shorts',
                 ],
                 'career_paths' => [
@@ -409,7 +409,7 @@ class SteamProgramSeeder extends Seeder
                 'accent_color' => '#1C0033',
                 'gradient' => 'linear-gradient(135deg,#1C0033 0%,#4C0082 50%,#9D00FF 100%)',
                 'icon_svg' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>',
-                'description' => 'No mind-numbing repetitive worksheets. Math at TLab is tactical strategy, pattern decipherment, game theory tournaments, cryptographic ciphers, and hyper-speed mental visualization.',
+                'description' => 'No mind-numbing repetitive worksheets. Math at Teehive is tactical strategy, pattern decipherment, game theory tournaments, cryptographic ciphers, and hyper-speed mental visualization.',
                 'what_learn' => [
                     'Mental abacus arithmetic & Vedic calculation algorithms',
                     'Spatial geometry, tessellations & topological puzzles',

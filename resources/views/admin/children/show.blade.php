@@ -8,7 +8,7 @@
         Back to Children
     </a>
     <div class="flex items-center gap-4">
-        @php $rankColors = ['Explorer'=>'#0DAA9C','Innovator'=>'#96690A','Builder'=>'#B03F14','Creator'=>'#6B3FA0','Master Inventor'=>'#2E8BC0']; $color = $rankColors[$child->rank] ?? '#0DAA9C'; @endphp
+        @php $rankColors = ['Explorer'=>'#019F98','Innovator'=>'#96690A','Builder'=>'#B03F14','Creator'=>'#6B3FA0','Master Inventor'=>'#2E8BC0']; $color = $rankColors[$child->rank] ?? '#019F98'; @endphp
         <div class="w-16 h-16 rounded-2xl flex items-center justify-center font-display font-black text-3xl flex-shrink-0"
              style="background:{{ $color }}15; border:2px solid {{ $color }}35; color:{{ $color }}">
             {{ strtoupper(substr($child->name, 0, 1)) }}

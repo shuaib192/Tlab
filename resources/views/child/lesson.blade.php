@@ -17,7 +17,7 @@
     @keyframes bounceIn{0%{transform:scale(0);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
     .checkpoint-card{transition:all 0.3s ease;cursor:pointer}
     .checkpoint-card:hover{transform:scale(1.02)}
-    .checkpoint-card.revealed{background:rgba(78,153,102,0.06);border-color:rgba(78,153,102,0.25)}
+    .checkpoint-card.revealed{background:rgba(1,159,152,0.06);border-color:rgba(1,159,152,0.25)}
     .lesson-enter{animation:slideUp 0.4s ease-out}
     @keyframes slideUp{0%{opacity:0;transform:translateY(15px)}100%{opacity:1;transform:translateY(0)}}
     .pulse-dot{animation:pulse 2s ease-in-out infinite}
@@ -43,7 +43,7 @@
     </div>
     <div class="flex items-center gap-2 sm:gap-3 text-[10px] sm:text-sm text-cream/40 flex-shrink-0">
         @if($lesson->duration)<span class="hidden sm:flex items-center gap-1">{{ $lesson->duration }} min</span>@endif
-        <span class="chip hidden sm:inline-flex" style="background:{{ $lesson->type === 'video' ? 'rgba(46,139,192,0.12);color:#2E8BC0' : ($lesson->type === 'text' ? 'rgba(78,153,102,0.12);color:#4E9966' : 'rgba(212,162,36,0.12);color:#D4A224') }}">
+        <span class="chip hidden sm:inline-flex" style="background:{{ $lesson->type === 'video' ? 'rgba(46,139,192,0.12);color:#2E8BC0' : ($lesson->type === 'text' ? 'rgba(1,159,152,0.12);color:#4E9966' : 'rgba(212,162,36,0.12);color:#D4A224') }}">
             {{ ucfirst($lesson->type) }}
         </span>
     </div>
@@ -69,7 +69,7 @@
             @php $isModCompleted = $modLesson->assessment && in_array($modLesson->assessment->id, $completedLessonIds ?? []); @endphp
             <a href="{{ route('child.lesson', $modLesson->id) }}" 
                class="w-3 h-3 rounded-full transition-all duration-300 progress-step {{ $modLesson->id === $lesson->id ? 'active' : '' }}"
-               style="background:{{ $modLesson->id === $lesson->id ? '#4E9966' : ($isModCompleted ? 'rgba(78,153,102,0.4)' : 'rgba(250,245,232,0.12)') }}"
+               style="background:{{ $modLesson->id === $lesson->id ? '#4E9966' : ($isModCompleted ? 'rgba(1,159,152,0.4)' : 'rgba(250,245,232,0.12)') }}"
                title="{{ $modLesson->title }}"></a>
             @endforeach
         </div>
@@ -117,7 +117,7 @@
                             <span class="text-sm sm:text-base text-cream/50"><span class="font-bold text-cream/70">Think about it:</span> What was the most important thing you learned in this lesson?</span>
                             <span class="text-cream/30 text-xs font-bold flex-shrink-0 ml-2">Click to reveal tip →</span>
                         </div>
-                        <div class="hidden mt-4 p-4 rounded-xl text-sm" style="background:rgba(78,153,102,0.08);border:1px solid rgba(78,153,102,0.2)">
+                        <div class="hidden mt-4 p-4 rounded-xl text-sm" style="background:rgba(1,159,152,0.08);border:1px solid rgba(1,159,152,0.2)">
                             <span class="text-cream/80"><strong>Pro Tip:</strong> Try explaining the concept to someone else! If you can teach it, you've truly learned it.</span>
                         </div>
                     </div>
@@ -164,7 +164,7 @@
                     <a href="{{ route('child.lesson', $modLesson->id) }}"
                        class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-xl transition-all text-[10px] sm:text-sm {{ $modLesson->id === $lesson->id ? 'bg-white/10 border border-white/10' : 'hover:bg-white/5' }}">
                         <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-[10px] sm:text-xs font-bold transition-all"
-                             style="background:{{ $modLesson->id === $lesson->id ? 'rgba(78,153,102,0.2)' : 'rgba(250,245,232,0.05)' }};color:{{ $modLesson->id === $lesson->id ? '#4E9966' : 'rgba(250,245,232,0.4)' }}">
+                             style="background:{{ $modLesson->id === $lesson->id ? 'rgba(1,159,152,0.2)' : 'rgba(250,245,232,0.05)' }};color:{{ $modLesson->id === $lesson->id ? '#4E9966' : 'rgba(250,245,232,0.4)' }}">
                             @if($isModCompleted)
                             <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             @else
@@ -195,7 +195,7 @@
                 @if($nextLesson)
                 <a href="{{ route('child.lesson', $nextLesson->id) }}"
                    class="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-white transition-all hover:scale-105 active:scale-95"
-                   style="background:linear-gradient(135deg,#4E9966,#2a6e44);box-shadow:0 4px 16px rgba(78,153,102,0.3)">
+                   style="background:linear-gradient(135deg,#4E9966,#2a6e44);box-shadow:0 4px 16px rgba(1,159,152,0.3)">
                     Next Lesson
                     <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>

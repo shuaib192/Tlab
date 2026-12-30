@@ -4,23 +4,23 @@
 
 @php
     $rankColors = [
-        'Explorer'       => ['c'=>'#4DFFA2','lv'=>1],
+        'Explorer'       => ['c'=>'#26C4BB','lv'=>1],
         'Innovator'      => ['c'=>'#5AD7FF','lv'=>2],
-        'Builder'        => ['c'=>'#FFD93D','lv'=>3],
+        'Builder'        => ['c'=>'#FDA902','lv'=>3],
         'Creator'        => ['c'=>'#FF6BB5','lv'=>4],
         'Master Inventor'=> ['c'=>'#9B7BFF','lv'=>5],
     ];
     $rc = $rankColors[$child->rank] ?? $rankColors['Explorer'];
     $first = explode(' ', $child->name)[0];
     $planetPath = [
-        ['Explorer', 0, 'E', '#4DFFA2'],
+        ['Explorer', 0, 'E', '#26C4BB'],
         ['Innovator', 200, 'I', '#5AD7FF'],
-        ['Builder', 500, 'B', '#FFD93D'],
+        ['Builder', 500, 'B', '#FDA902'],
         ['Creator', 1000, 'C', '#FF6BB5'],
         ['Master Inventor', 2000, 'M', '#9B7BFF'],
     ];
     $missionColors = [
-        'stem-club'      => ['c'=>'#4DFFA2','gl'=>'S'],
+        'stem-club'      => ['c'=>'#26C4BB','gl'=>'S'],
         'brain-club'     => ['c'=>'#5AD7FF','gl'=>'B'],
         'art-craft-club' => ['c'=>'#FF6B4D','gl'=>'A'],
         'leadership-club'=> ['c'=>'#9B7BFF','gl'=>'L'],
@@ -31,7 +31,7 @@
 
 {{-- HERO — candy welcome panel --}}
 <section class="relative overflow-hidden rounded-[2rem] border-[3px] border-cream/25 hard-shadow mb-8 reveal pop-in"
-         style="background:linear-gradient(135deg,#FFD93D 0%,#FFC94D 55%,#FFB347 100%)">
+         style="background:linear-gradient(135deg,#FDA902 0%,#FFC94D 55%,#FFB347 100%)">
     <div class="absolute -right-10 -top-10 opacity-25"><span class="geo-ring" style="width:110px;height:110px"></span></div>
     <div class="absolute -left-8 -bottom-12 opacity-20"><span class="geo-diamond" style="width:72px;height:72px"></span></div>
 
@@ -63,7 +63,7 @@
                 </div>
                 <div class="h-4 rounded-full bg-space/20 border-2 border-space overflow-hidden relative">
                     <div class="h-full rounded-full relative transition-all duration-1000 ease-out" id="xp-bar" data-progress="{{ $child->rank_progress }}"
-                         style="width:0%;background:#171033">
+                         style="width:0%;background:#16124B">
                         <span class="absolute -right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-space rotate-45 rounded-[3px] border-2 border-cream/90"></span>
                     </div>
                 </div>
@@ -134,7 +134,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     @foreach($child->enrollments as $enrollment)
                     @php
-                        $cc = $missionColors[$enrollment->course->club->slug ?? ''] ?? ['c'=>'#FFD93D','gl'=>'C'];
+                        $cc = $missionColors[$enrollment->course->club->slug ?? ''] ?? ['c'=>'#FDA902','gl'=>'C'];
                         $totalLessons = $enrollment->course->modules->sum(fn($m) => $m->lessons->count());
                         $completedLessons = 0;
                         foreach ($enrollment->course->modules as $mod) {
@@ -171,7 +171,7 @@
                         @endif
 
                         <div class="flex items-center justify-between pt-3 border-t-2 border-space/10">
-                            <span class="sticker px-2.5 py-1 text-[10px] font-black text-space" style="background:{{ $enrollment->status === 'active' ? 'rgba(77,255,162,.7)' : 'rgba(255,246,233,.6)' }}">
+                            <span class="sticker px-2.5 py-1 text-[10px] font-black text-space" style="background:{{ $enrollment->status === 'active' ? 'rgba(38,196,187,.7)' : 'rgba(255,246,233,.6)' }}">
                                 {{ $enrollment->status === 'active' ? 'ACTIVE' : ucfirst($enrollment->status) }}
                             </span>
                             <span class="inline-flex items-center gap-1 text-xs font-black text-space group-hover:translate-x-1 transition-transform">
@@ -200,7 +200,7 @@
                     @foreach($child->xpLogs as $log)
                     <div class="flex items-center justify-between gap-3 rounded-2xl border-2 border-cream/10 bg-surface/60 px-4 py-3 hover:border-cream/25 transition-colors">
                         <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 rounded-xl grid place-items-center text-lg border-2 border-space shadow-[2px_2px_0_#0a0718]" style="background:rgba(255,217,61,.9)"><span class="font-black text-space">+</span></div>
+                            <div class="w-10 h-10 rounded-xl grid place-items-center text-lg border-2 border-space shadow-[2px_2px_0_#0a0718]" style="background:rgba(253,169,2,.9)"><span class="font-black text-space">+</span></div>
                             <div class="min-w-0">
                                 <div class="text-sm font-black text-cream truncate">{{ $log->activity }}</div>
                                 <div class="text-[11px] font-bold text-cream/40">{{ $log->created_at->diffForHumans() }}</div>
@@ -225,7 +225,7 @@
                 @foreach($leaderboard->take(5) as $i => $peer)
                 @php
                     $isYou = $peer->name === $child->name;
-                    $podium = $i === 0 ? ['#FFD93D','1'] : ($i === 1 ? ['#E8F0F8','2'] : ($i === 2 ? ['#FFB347','3'] : null));
+                    $podium = $i === 0 ? ['#FDA902','1'] : ($i === 1 ? ['#E8F0F8','2'] : ($i === 2 ? ['#FFB347','3'] : null));
                 @endphp
                 <div class="flex items-center gap-3 rounded-2xl border-2 px-3 py-2.5 transition-all {{ $isYou ? 'border-mint bg-mint/10' : 'border-cream/10 bg-surface/50' }}">
                     <span class="w-7 flex justify-center">
@@ -235,7 +235,7 @@
                             <span class="text-cream/30 text-xs">#{{ $i + 1 }}</span>
                         @endif
                     </span>
-                    <div class="w-9 h-9 rounded-xl grid place-items-center text-sm border-2 border-space shadow-[2px_2px_0_#0a0718] flex-shrink-0" style="background:{{ $isYou ? '#4DFFA2' : 'rgba(255,246,233,.12)' }}">
+                    <div class="w-9 h-9 rounded-xl grid place-items-center text-sm border-2 border-space shadow-[2px_2px_0_#0a0718] flex-shrink-0" style="background:{{ $isYou ? '#26C4BB' : 'rgba(255,246,233,.12)' }}">
                         {{ strtoupper(substr($peer->name, 0, 1)) }}
                     </div>
                     <div class="flex-1 min-w-0 text-sm font-black truncate {{ $isYou ? 'text-mint' : 'text-cream/90' }}">

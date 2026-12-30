@@ -22,7 +22,7 @@
 <div class="card p-6 max-w-2xl">
     <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
         <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0"
-             style="background:{{ $user->two_factor_enabled ? 'rgba(78,153,102,0.12)' : 'rgba(250,245,232,0.05)' }};border:1px solid {{ $user->two_factor_enabled ? 'rgba(78,153,102,0.3)' : 'rgba(250,245,232,0.1)' }}">
+             style="background:{{ $user->two_factor_enabled ? 'rgba(1,159,152,0.12)' : 'rgba(250,245,232,0.05)' }};border:1px solid {{ $user->two_factor_enabled ? 'rgba(1,159,152,0.3)' : 'rgba(250,245,232,0.1)' }}">
             <svg class="w-7 h-7 {{ $user->two_factor_enabled ? 'text-mint' : 'text-cream/40' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         </div>
         <div class="flex-1">
@@ -33,7 +33,7 @@
                 </p>
             @else
                 <p class="text-sm text-cream/60 mt-0.5">
-                    Currently off. For staff accounts, TLab recommends turning this on — a code is emailed on each sign-in.
+                    Currently off. For staff accounts, Teehive recommends turning this on — a code is emailed on each sign-in.
                 </p>
             @endif
         </div>

@@ -83,7 +83,7 @@
                 @endif
                 <input type="file" name="image" accept="image/*"
                        class="w-full text-cream/70 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-bold file:text-xs file:cursor-pointer"
-                       style="file:background:rgba(13,170,156,0.2);file:color:#0DAA9C">
+                       style="file:background:rgba(1,159,152,0.2);file:color:#019F98">
                 <p class="text-cream/30 text-xs mt-2">Max 2MB. JPEG, PNG or WebP recommended.</p>
             </div>
 
@@ -101,7 +101,7 @@
         <div class="flex gap-3 mt-8 pt-6 border-t border-gray-200">
             <button type="submit"
                     class="flex-1 py-3.5 rounded-xl font-bold text-white text-sm transition-all hover:scale-[1.01]"
-                    style="background:linear-gradient(135deg,#0DAA9C,#0A9184)">
+                    style="background:linear-gradient(135deg,#019F98,#00857F)">
                 {{ $slide ? 'Save Changes' : 'Create Slide' }}
             </button>
             <a href="{{ route('admin.carousel.index') }}"

@@ -39,10 +39,10 @@
             </thead>
             <tbody>
                 @php
-                $rankColors = ['Explorer'=>'#0DAA9C','Innovator'=>'#96690A','Builder'=>'#B03F14','Creator'=>'#6B3FA0','Master Inventor'=>'#2E8BC0'];
+                $rankColors = ['Explorer'=>'#019F98','Innovator'=>'#96690A','Builder'=>'#B03F14','Creator'=>'#6B3FA0','Master Inventor'=>'#2E8BC0'];
                 @endphp
                 @forelse($children as $child)
-                @php $color = $rankColors[$child->rank] ?? '#0DAA9C'; @endphp
+                @php $color = $rankColors[$child->rank] ?? '#019F98'; @endphp
                 <tr class="table-row">
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-3">
