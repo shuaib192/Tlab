@@ -139,7 +139,7 @@
                         $completedLessons = 0;
                         foreach ($enrollment->course->modules as $mod) {
                             foreach ($mod->lessons as $lsn) {
-                                if ($lsn->assessment && in_array($lsn->assessment->id, $completedAssessmentIds)) {
+                                if (in_array($lsn->id, $completedLessonIds)) {
                                     $completedLessons++;
                                 }
                             }

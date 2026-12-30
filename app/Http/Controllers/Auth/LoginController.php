@@ -32,7 +32,7 @@ class LoginController extends Controller
             'password' => 'required',
         ]);
 
-        $user = $this->resolveUserOrNull($request->email, $request->password);
+        $user = $this->authService->resolveUser($request->email, $request->password);
 
         if (! $user) {
             return back()->withErrors([
@@ -65,33 +65,6 @@ class LoginController extends Controller
         Auth::login($user, $request->has('remember'));
 
         return redirect()->intended(route($this->homeRedirect($user)));
-    }
-
-    protected function resolveUserOrNull(string $email, string $password): ?User
-    {
-        try {
-            $result = $this->authService->login($email, $password);
-
-            if (isset($result['user'])) {
-                return User::updateOrCreate(
-                    ['edfrica_id' => $result['user']['id']],
-                    [
-                        'name' => $result['user']['name'],
-                        'email' => $result['user']['email'],
-                        'password' => Hash::make($password),
-                        'role' => $result['user']['role'] ?? 'parent',
-                    ]
-                );
-            }
-        } catch (\Exception $e) {
-            // Auth server unreachable — fall through to local check
-        }
-
-        if (Auth::validate(['email' => $email, 'password' => $password])) {
-            return Auth::getProvider()->retrieveByCredentials(['email' => $email]);
-        }
-
-        return null;
     }
 
     protected function homeRedirect(User $user): string

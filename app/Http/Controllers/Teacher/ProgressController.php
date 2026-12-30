@@ -28,17 +28,12 @@ class ProgressController extends Controller
             $child = $enrollment->child;
             $totalLessons = $course->modules->sum(fn ($m) => $m->lessons->count());
             $completedLessons = 0;
+            $done = $child->completedLessonIds();
 
             foreach ($course->modules as $module) {
                 foreach ($module->lessons as $lesson) {
-                    if ($lesson->assessment) {
-                        $passed = $child->assessmentAttempts
-                            ->where('assessment_id', $lesson->assessment->id)
-                            ->where('status', 'passed')
-                            ->isNotEmpty();
-                        if ($passed) {
-                            $completedLessons++;
-                        }
+                    if (in_array($lesson->id, $done)) {
+                        $completedLessons++;
                     }
                 }
             }

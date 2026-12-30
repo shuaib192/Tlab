@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Child;
 
 use App\Http\Controllers\Controller;
-use App\Models\AssessmentAttempt;
 use App\Models\ChildProfile;
 
 class DashboardController extends Controller
@@ -32,11 +31,8 @@ class DashboardController extends Controller
 
         $isChildAuth = session('child_authenticated', false);
 
-        $completedAssessmentIds = AssessmentAttempt::where('child_profile_id', $child->id)
-            ->where('status', 'passed')
-            ->pluck('assessment_id')
-            ->toArray();
+        $completedLessonIds = $child->completedLessonIds();
 
-        return view('child.dashboard', compact('child', 'leaderboard', 'isChildAuth', 'completedAssessmentIds'));
+        return view('child.dashboard', compact('child', 'leaderboard', 'isChildAuth', 'completedLessonIds'));
     }
 }

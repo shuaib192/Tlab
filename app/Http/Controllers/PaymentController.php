@@ -8,9 +8,9 @@ use App\Models\Invoice;
 use App\Models\Notification;
 use App\Models\Payment;
 use App\Models\ProgrammeRegistration;
-use App\Models\Subscription;
 use App\Models\SubscriptionPlan;
 use App\Models\User;
+use App\Services\PaymentFulfilment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -71,7 +71,21 @@ class PaymentController extends Controller
         }
     }
 
-    public function callback(Request $request)
+    public function callback(Request $request, PaymentFulfilment $fulfilment)
+    {
+        $response = $this->handleCallback($request, $fulfilment);
+
+        // Payments started in the phone app end on a simple public page,
+        // because the parent is not signed in to the website there.
+        $payment = Payment::where('reference', (string) $request->reference)->first();
+        if (($payment->metadata['source'] ?? null) === 'app') {
+            return response()->view('payment-result', ['paid' => $payment->status === 'paid']);
+        }
+
+        return $response;
+    }
+
+    private function handleCallback(Request $request, PaymentFulfilment $fulfilment)
     {
         if (! $request->filled('reference')) {
             return redirect()->route('pricing');
@@ -105,12 +119,7 @@ class PaymentController extends Controller
                 $verification = Paystack::getPaymentData($request->reference);
 
                 if ($verification['data']['status'] === 'success') {
-                    $payment->update([
-                        'transaction_id' => $verification['data']['id'],
-                        'channel' => $verification['data']['channel'],
-                        'status' => 'paid',
-                        'paid_at' => now(),
-                    ]);
+                    $isNew = $fulfilment->fulfil($payment, $verification['data']);
 
                     $metadata = $payment->metadata ?? [];
 
@@ -118,9 +127,7 @@ class PaymentController extends Controller
                         $enrollment = Enrollment::find($metadata['enrollment_id']);
 
                         if ($enrollment) {
-                            $enrollment->update(['payment_status' => 'paid']);
-
-                            Notification::create([
+                            $isNew && Notification::create([
                                 'user_id' => $payment->user_id,
                                 'type' => 'enrollment',
                                 'title' => 'Enrolment Confirmed!',
@@ -130,7 +137,7 @@ class PaymentController extends Controller
                             ]);
 
                             try {
-                                Mail::to($payment->user->email)->send(new PaymentConfirmation($payment, null));
+                                $isNew && Mail::to($payment->user->email)->send(new PaymentConfirmation($payment, null));
                             } catch (\Exception $e) {
                             }
 
@@ -142,22 +149,7 @@ class PaymentController extends Controller
                     $plan = SubscriptionPlan::find($metadata['plan_id'] ?? null);
 
                     if ($plan) {
-                        $endsAt = match ($plan->interval) {
-                            'monthly' => now()->addMonth(),
-                            'termly' => now()->addMonths(3),
-                            'annual' => now()->addYear(),
-                            default => now()->addMonth(),
-                        };
-
-                        Subscription::create([
-                            'user_id' => $payment->user_id,
-                            'subscription_plan_id' => $plan->id,
-                            'status' => 'active',
-                            'starts_at' => now(),
-                            'ends_at' => $endsAt,
-                        ]);
-
-                        Notification::create([
+                        $isNew && Notification::create([
                             'user_id' => $payment->user_id,
                             'type' => 'payment',
                             'title' => 'Payment Successful!',
@@ -168,7 +160,7 @@ class PaymentController extends Controller
                     }
 
                     try {
-                        Mail::to($payment->user->email)->send(new PaymentConfirmation($payment, $plan));
+                        $isNew && Mail::to($payment->user->email)->send(new PaymentConfirmation($payment, $plan));
                     } catch (\Exception $e) {
                     }
 
@@ -177,7 +169,8 @@ class PaymentController extends Controller
             } catch (\Exception $e) {
             }
 
-            $payment->update(['status' => 'failed']);
+            // The webhook may already have confirmed it, so never undo a paid one.
+            Payment::whereKey($payment->id)->where('status', '!=', 'paid')->update(['status' => 'failed']);
 
             if (! empty($payment->metadata['enrollment_id'] ?? null)) {
                 return redirect()->route('parent.courses.payment', $payment->metadata['enrollment_id'])
@@ -195,7 +188,7 @@ class PaymentController extends Controller
         return redirect()->route('pricing')->with('error', 'Payment was cancelled.');
     }
 
-    public function webhook(Request $request)
+    public function webhook(Request $request, PaymentFulfilment $fulfilment)
     {
         $input = $request->all();
 
@@ -218,39 +211,8 @@ class PaymentController extends Controller
             }
 
             $payment = Payment::where('reference', $reference)->first();
-            if ($payment && $payment->status !== 'paid') {
-                $payment->update([
-                    'transaction_id' => $data['id'],
-                    'channel' => $data['channel'],
-                    'status' => 'paid',
-                    'paid_at' => now(),
-                ]);
-
-                $metadata = $payment->metadata ?? [];
-                $plan = SubscriptionPlan::find($metadata['plan_id'] ?? null);
-
-                if (! empty($metadata['enrollment_id'])) {
-                    Enrollment::where('id', $metadata['enrollment_id'])
-                        ->where('payment_status', '!=', 'paid')
-                        ->update(['payment_status' => 'paid']);
-                }
-
-                if ($plan) {
-                    $endsAt = match ($plan->interval) {
-                        'monthly' => now()->addMonth(),
-                        'termly' => now()->addMonths(3),
-                        'annual' => now()->addYear(),
-                        default => now()->addMonth(),
-                    };
-
-                    Subscription::create([
-                        'user_id' => $payment->user_id,
-                        'subscription_plan_id' => $plan->id,
-                        'status' => 'active',
-                        'starts_at' => now(),
-                        'ends_at' => $endsAt,
-                    ]);
-                }
+            if ($payment) {
+                $fulfilment->fulfil($payment, $data);
             }
         }
 

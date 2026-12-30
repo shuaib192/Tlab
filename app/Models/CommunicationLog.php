@@ -9,9 +9,9 @@ class CommunicationLog extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['teacher_id', 'parent_id', 'child_profile_id', 'subject', 'message', 'type', 'is_read'];
+    protected $fillable = ['teacher_id', 'parent_id', 'child_profile_id', 'subject', 'message', 'type', 'is_read', 'from_parent'];
 
-    protected $casts = ['is_read' => 'boolean'];
+    protected $casts = ['is_read' => 'boolean', 'from_parent' => 'boolean'];
 
     public function teacher()
     {

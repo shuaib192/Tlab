@@ -2,6 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 
 class EdfricaAuthService
@@ -51,5 +54,33 @@ class EdfricaAuthService
         $response = Http::withToken($token)->acceptJson()->get("{$this->baseUrl}/api/user");
 
         return $response->json();
+    }
+
+    /** Check the central account server first, then the local account. */
+    public function resolveUser(string $email, string $password): ?User
+    {
+        try {
+            $result = $this->login($email, $password);
+
+            if (isset($result['user'])) {
+                return User::updateOrCreate(
+                    ['edfrica_id' => $result['user']['id']],
+                    [
+                        'name' => $result['user']['name'],
+                        'email' => $result['user']['email'],
+                        'password' => Hash::make($password),
+                        'role' => $result['user']['role'] ?? 'parent',
+                    ]
+                );
+            }
+        } catch (\Exception $e) {
+            // Auth server unreachable — fall through to local check
+        }
+
+        if (Auth::validate(['email' => $email, 'password' => $password])) {
+            return Auth::getProvider()->retrieveByCredentials(['email' => $email]);
+        }
+
+        return null;
     }
 }

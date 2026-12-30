@@ -154,5 +154,6 @@ class User extends Authenticatable
     public function revokeAllSessions(): void
     {
         \DB::table('sessions')->where('user_id', $this->id)->delete();
+        $this->tokens()->delete();
     }
 }

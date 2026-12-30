@@ -108,6 +108,17 @@
                 My Courses
             </a>
 
+            <a href="{{ route('teacher.daily') }}"
+               class="sidebar-link {{ request()->routeIs('teacher.daily*') ? 'active' : '' }}">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Daily Updates
+            </a>
+            <a href="{{ route('teacher.communications') }}"
+               class="sidebar-link {{ request()->routeIs('teacher.communications*') ? 'active' : '' }}">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"/></svg>
+                Messages
+            </a>
+
             <div class="sidebar-section">Schedule</div>
             <a href="{{ route('teacher.dashboard') }}#sessions"
                class="sidebar-link">

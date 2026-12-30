@@ -29,7 +29,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <h3 class="font-bold">{{ $lesson->assessment->title }}</h3>
-                    <p class="text-sm text-ink/70 mt-1">Passing score: {{ $lesson->assessment->passing_score }} &middot; Max attempts: {{ $lesson->assessment->max_attempts ?? 3 }}</p>
+                    <p class="text-sm text-ink/70 mt-1">Passing score: {{ $lesson->assessment->passing_score }}% &middot; Max attempts: {{ $lesson->assessment->max_attempts ?? 3 }}</p>
                 </div>
                 <span class="badge badge-green">{{ $lesson->assessment->questions->count() }} questions</span>
             </div>
@@ -60,7 +60,7 @@
                             @foreach($lesson->assessment->questions as $i => $question)
                                 <tr class="table-row">
                                     <td class="px-5 py-3 text-ink/50">{{ $question->sort_order ?? $i + 1 }}</td>
-                                    <td class="px-5 py-3 font-medium max-w-xs truncate">{{ $question->question_text }}</td>
+                                    <td class="px-5 py-3 font-medium max-w-xs truncate">{{ $question->question }}</td>
                                     <td class="px-5 py-3 text-center">
                                         <span class="badge badge-sky text-xs">{{ str_replace('_', ' ', $question->type) }}</span>
                                     </td>
@@ -100,8 +100,8 @@
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="label">Passing Score</label>
-                        <input type="number" name="passing_score" class="input w-full" required min="1" value="3">
+                        <label class="label">Passing Score (%)</label>
+                        <input type="number" name="passing_score" class="input w-full" required min="1" max="100" value="50">
                     </div>
                     <div>
                         <label class="label">Max Attempts</label>
@@ -116,6 +116,7 @@
         </div>
     </div>
 
+    @if($lesson->assessment)
     {{-- Add Question Modal --}}
     <div id="question-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/60 backdrop-blur-sm">
         <div class="bg-gray-900 rounded-2xl p-6 w-full max-w-xl mx-4 shadow-2xl border border-gray-200">
@@ -166,4 +167,5 @@
             }
         });
     </script>
+    @endif
 @endsection

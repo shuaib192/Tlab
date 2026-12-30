@@ -5,7 +5,7 @@
 <div class="flex items-center justify-between mb-6">
     <div>
         <h1 class="font-display text-2xl font-bold">Communications</h1>
-        <p class="text-cream/50 text-sm mt-1">Messages sent to parents.</p>
+        <p class="text-cream/50 text-sm mt-1">Messages to and from parents.</p>
     </div>
 </div>
 
@@ -77,7 +77,7 @@
                     </div>
                     <p class="text-sm text-cream/50 mb-2 line-clamp-2">{{ $log->message }}</p>
                     <div class="flex items-center gap-3 text-xs text-cream/40">
-                        <span class="font-semibold">To: {{ $log->parent?->name ?? 'Parent' }}</span>
+                        <span class="font-semibold">{{ $log->from_parent ? 'From' : 'To' }}: {{ $log->parent?->name ?? 'Parent' }}</span>
                         <span>&middot;</span>
                         <span>Child: {{ $log->child?->name ?? 'N/A' }}</span>
                         <span>&middot;</span>

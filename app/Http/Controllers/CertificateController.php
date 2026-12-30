@@ -79,6 +79,7 @@ class CertificateController extends Controller
     public function download(Certificate $certificate)
     {
         $certificate->load(['child', 'course']);
+        abort_unless(auth()->user()->isStaff() || $certificate->child?->user_id === auth()->id(), 403);
 
         $verifyUrl = route('certificate.verify', $certificate->certificate_id);
         $qrCode = base64_encode(

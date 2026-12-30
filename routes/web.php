@@ -135,6 +135,13 @@ Route::middleware(['auth', '2fa', 'teacher'])->prefix('teacher')->name('teacher.
     Route::get('/assignments/{assignment}/grade', [\App\Http\Controllers\Teacher\DashboardController::class, 'grade'])->name('grade');
     Route::post('/submissions/{submission}/grade', [\App\Http\Controllers\Teacher\DashboardController::class, 'submitGrade'])->name('grade.submit');
     Route::post('/children/{child}/award-xp', [\App\Http\Controllers\Teacher\DashboardController::class, 'awardXp'])->name('award-xp');
+    Route::get('/daily', [\App\Http\Controllers\Teacher\DailyController::class, 'index'])->name('daily');
+    Route::post('/daily/{course}/check-in', [\App\Http\Controllers\Teacher\DailyController::class, 'checkIn'])->name('daily.check-in');
+    Route::post('/daily/{course}/report', [\App\Http\Controllers\Teacher\DailyController::class, 'report'])->name('daily.report');
+    Route::delete('/daily/reports/{report}', [\App\Http\Controllers\Teacher\DailyController::class, 'destroyReport'])->name('daily.report.destroy');
+    Route::post('/daily/{course}/photo', [\App\Http\Controllers\Teacher\DailyController::class, 'photo'])->name('daily.photo');
+    Route::get('/daily/photos/{photo}', [\App\Http\Controllers\Teacher\DailyController::class, 'showPhoto'])->name('daily.photo.show');
+    Route::delete('/daily/photos/{photo}', [\App\Http\Controllers\Teacher\DailyController::class, 'destroyPhoto'])->name('daily.photo.destroy');
     Route::get('/communications', [\App\Http\Controllers\Teacher\DashboardController::class, 'communications'])->name('communications');
     Route::post('/communications/send', [\App\Http\Controllers\Teacher\DashboardController::class, 'sendCommunication'])->name('communications.send');
 

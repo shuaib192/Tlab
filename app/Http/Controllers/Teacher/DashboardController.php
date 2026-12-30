@@ -312,7 +312,8 @@ class DashboardController extends Controller
         $course = $assignment->lesson->module->course;
         $this->authorizeTeach($course);
 
-        $submissions = $assignment->submissions()->with(['child', 'files'])->get();
+        $submissions = $assignment->submissions()->with(['child', 'files'])
+            ->whereNotIn('status', ['awaiting_parent', 'sent_back'])->get();
 
         $allVersions = [];
         foreach ($submissions as $sub) {
@@ -331,6 +332,8 @@ class DashboardController extends Controller
     {
         $course = $submission->assignment->lesson->module->course;
         $this->authorizeTeach($course);
+
+        abort_if(in_array($submission->status, ['awaiting_parent', 'sent_back']), 403, 'The parent has not approved this project yet.');
 
         $validated = $request->validate([
             'score' => 'required|numeric|min:0|max:'.$submission->assignment->max_score,
@@ -422,6 +425,7 @@ class DashboardController extends Controller
             ->with(['child', 'parent'])
             ->latest()
             ->paginate(20);
+        CommunicationLog::whereIn('id', $logs->pluck('id'))->where('from_parent', true)->update(['is_read' => true]);
 
         return view('teacher.communications', compact('logs'));
     }

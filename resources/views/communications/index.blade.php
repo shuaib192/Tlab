@@ -26,14 +26,15 @@
     @else
     <div class="space-y-3">
         @foreach($logs as $log)
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-lg transition-all {{ !$log->is_read ? 'border-l-4 border-l-primary' : '' }}">
+        @php($unread = ! $log->is_read && $log->from_parent === auth()->user()->isTeacher())
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-lg transition-all {{ $unread ? 'border-l-4 border-l-primary' : '' }}">
             <div class="flex items-start justify-between gap-4">
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2 mb-1">
-                        @if(!$log->is_read)
+                        @if($unread)
                         <span class="w-2 h-2 rounded-full bg-primary flex-shrink-0"></span>
                         @endif
-                        <h3 class="font-bold text-ink {{ !$log->is_read ? 'text-base' : 'text-sm' }}">{{ $log->subject }}</h3>
+                        <h3 class="font-bold text-ink {{ $unread ? 'text-base' : 'text-sm' }}">{{ $log->subject }}</h3>
                         <span class="badge badge-sm {{ $log->type === 'concern' ? 'badge-red' : ($log->type === 'feedback' ? 'badge-gold' : 'badge-gray') }} text-xs px-2 py-0.5 rounded-full font-bold"
                               style="background:{{ $log->type === 'concern' ? '#FEF2F2' : ($log->type === 'feedback' ? '#FFFBEB' : '#F9FAFB') }};color:{{ $log->type === 'concern' ? '#DC2626' : ($log->type === 'feedback' ? '#D97706' : '#64748B') }};border:1px solid {{ $log->type === 'concern' ? '#FCA5A5' : ($log->type === 'feedback' ? '#FCD34D' : '#E5E7EB') }}">
                             {{ ucfirst($log->type) }}
@@ -42,11 +43,11 @@
                     <p class="text-muted text-sm mb-3 line-clamp-2">{{ $log->message }}</p>
                     <div class="flex items-center gap-3 text-xs text-muted">
                         @if(auth()->user()->isTeacher())
-                        <span class="font-semibold">To: {{ $log->parent?->name ?? 'Parent' }}</span>
+                        <span class="font-semibold">{{ $log->from_parent ? 'From' : 'To' }}: {{ $log->parent?->name ?? 'Parent' }}</span>
                         <span class="w-1 h-1 rounded-full bg-gray-300"></span>
                         <span>Child: {{ $log->child?->name ?? 'N/A' }}</span>
                         @else
-                        <span class="font-semibold">From: {{ $log->teacher?->name ?? 'Teacher' }}</span>
+                        <span class="font-semibold">{{ $log->from_parent ? 'To' : 'From' }}: {{ $log->teacher?->name ?? 'Teacher' }}</span>
                         <span class="w-1 h-1 rounded-full bg-gray-300"></span>
                         <span>Child: {{ $log->child?->name ?? 'N/A' }}</span>
                         @endif
@@ -54,7 +55,7 @@
                         <span>{{ $log->created_at->diffForHumans() }}</span>
                     </div>
                 </div>
-                @if(!$log->is_read)
+                @if($unread)
                 <button onclick="markRead({{ $log->id }})" class="flex-shrink-0 px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-xs font-bold hover:bg-primary/20 transition-all">
                     Mark Read
                 </button>

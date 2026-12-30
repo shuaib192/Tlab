@@ -21,6 +21,8 @@ class CommunicationController extends Controller
 
     public function markRead(CommunicationLog $log)
     {
+        // Only the person a message was sent to can mark it as read.
+        abort_unless(auth()->id() === ($log->from_parent ? $log->teacher_id : $log->parent_id), 403);
         $log->update(['is_read' => true]);
 
         return response()->json(['ok' => true]);

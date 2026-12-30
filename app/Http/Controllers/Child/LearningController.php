@@ -11,6 +11,7 @@ use App\Models\ChildProfile;
 use App\Models\Enrollment;
 use App\Models\Lesson;
 use App\Models\LiveSession;
+use App\Services\LessonProgress;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -52,10 +53,7 @@ class LearningController extends Controller
         ]);
 
         $course = $enrollment->course;
-        $completedLessonIds = AssessmentAttempt::where('child_profile_id', $child->id)
-            ->where('status', 'passed')
-            ->pluck('assessment_id')
-            ->toArray();
+        $completedLessonIds = $child->completedLessonIds();
 
         $lessonsWithCompletion = [];
         $totalLessons = 0;
@@ -66,10 +64,7 @@ class LearningController extends Controller
             $moduleLessons = [];
             foreach ($module->lessons as $lesson) {
                 $totalLessons++;
-                $completed = false;
-                if ($lesson->assessment) {
-                    $completed = in_array($lesson->assessment->id, $completedLessonIds);
-                }
+                $completed = in_array($lesson->id, $completedLessonIds);
                 if ($completed) {
                     $completedLessons++;
                 }
@@ -154,18 +149,15 @@ class LearningController extends Controller
         $prevLesson = $currentIndex > 0 ? Lesson::find($lessonIds[$currentIndex - 1]) : null;
         $nextLesson = $currentIndex < count($lessonIds) - 1 ? Lesson::find($lessonIds[$currentIndex + 1]) : null;
 
-        $completedLessonIds = AssessmentAttempt::where('child_profile_id', $child->id)
-            ->where('status', 'passed')
-            ->pluck('assessment_id')
-            ->toArray();
+        $completedLessonIds = $child->completedLessonIds();
 
-        $isCompleted = $lesson->assessment && in_array($lesson->assessment->id, $completedLessonIds);
+        $isCompleted = in_array($lesson->id, $completedLessonIds);
 
         $moduleLessonIds = [];
         $moduleCompleted = 0;
         foreach ($module->lessons as $modLesson) {
             $moduleLessonIds[] = $modLesson->id;
-            if ($modLesson->assessment && in_array($modLesson->assessment->id, $completedLessonIds)) {
+            if (in_array($modLesson->id, $completedLessonIds)) {
                 $moduleCompleted++;
             }
         }
@@ -208,7 +200,7 @@ class LearningController extends Controller
         return view('child.assessment', compact('assessment', 'lesson', 'course', 'child', 'existingAttempt', 'enrollment'));
     }
 
-    public function submitAssessment(Assessment $assessment, Request $request)
+    public function submitAssessment(Assessment $assessment, Request $request, LessonProgress $progress)
     {
         $childId = session('active_child_id');
         if (! $childId) {
@@ -235,55 +227,19 @@ class LearningController extends Controller
 
         $assessment->load('questions');
 
-        $answersJson = $request->input('answers_json', '[]');
-        $answers = json_decode($answersJson, true) ?? [];
-        $score = 0;
-        $total = 0;
-        $results = [];
-
-        foreach ($assessment->questions as $index => $question) {
-            $total += $question->points ?? 1;
-            $userAnswer = $answers[$index] ?? '';
-            $isCorrect = false;
-
-            if ($question->type === 'multiple_choice') {
-                $isCorrect = strcasecmp(trim($userAnswer), trim($question->correct_answer)) === 0;
-            } elseif ($question->type === 'text') {
-                $isCorrect = strcasecmp(trim($userAnswer), trim($question->correct_answer)) === 0;
-            }
-
-            if ($isCorrect) {
-                $score += $question->points ?? 1;
-            }
-
-            $results[$question->id] = [
-                'correct' => $isCorrect,
-                'user_answer' => $userAnswer,
-                'correct_answer' => $question->correct_answer,
-            ];
-        }
-
-        $status = $score >= $assessment->passing_score ? 'passed' : 'failed';
-
-        AssessmentAttempt::create([
-            'assessment_id' => $assessment->id,
-            'child_profile_id' => $child->id,
-            'answers' => $results,
-            'score' => $score,
-            'total' => $total,
-            'status' => $status,
-            'completed_at' => now(),
-        ]);
-
-        if ($status === 'passed') {
-            $child->awardXp($score * 10, "Passed assessment: {$assessment->title}");
+        // The page sends answers in question order.
+        $byPosition = json_decode($request->input('answers_json', '[]'), true) ?: [];
+        $answers = $assessment->questions->mapWithKeys(fn ($q, $i) => [$q->id => $byPosition[$i] ?? ''])->all();
+        $result = $progress->submitQuiz($child, $assessment, $answers);
+        if ($result['passed']) {
+            $progress->complete($child, $lesson, false);
         }
 
         return redirect()->route('child.lesson', $lesson)
             ->with('assessment_result', [
-                'score' => $score,
-                'total' => $total,
-                'status' => $status,
+                'score' => $result['score'],
+                'total' => $result['total'],
+                'status' => $result['passed'] ? 'passed' : 'failed',
                 'passing_score' => $assessment->passing_score,
             ]);
     }

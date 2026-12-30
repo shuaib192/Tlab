@@ -123,7 +123,7 @@ class CurriculumController extends Controller
     {
         $data = $request->validate([
             'title' => 'required|string|max:255',
-            'passing_score' => 'required|integer|min:1|max:9999',
+            'passing_score' => 'required|integer|min:1|max:100',
             'max_attempts' => 'nullable|integer|min:1|max:99',
         ]);
 
@@ -147,6 +147,9 @@ class CurriculumController extends Controller
             'sort_order' => 'nullable|integer|min:0',
         ]);
 
+        $data['question'] = $data['question_text'];
+        $data['options'] = isset($data['options']) ? json_decode($data['options'], true) : null;
+        unset($data['question_text']);
         $data['sort_order'] = $data['sort_order'] ?? AssessmentQuestion::where('assessment_id', $assessment->id)->count();
 
         $assessment->questions()->create($data);

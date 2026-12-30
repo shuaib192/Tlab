@@ -5,10 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\HasApiTokens;
 
 class ChildProfile extends Model
 {
-    use HasFactory;
+    use HasApiTokens, HasFactory;
 
     protected $fillable = [
         'user_id',
@@ -32,6 +33,18 @@ class ChildProfile extends Model
         'pin_enabled' => 'boolean',
         'metadata' => 'array',
     ];
+
+    protected $hidden = ['pin'];
+
+    protected static function booted(): void
+    {
+        // A new PIN signs the child out of every phone.
+        static::updated(function (self $child) {
+            if ($child->wasChanged(['pin', 'pin_enabled'])) {
+                $child->tokens()->delete();
+            }
+        });
+    }
 
     // --- Rank thresholds ---
     const RANKS = [
@@ -91,7 +104,39 @@ class ChildProfile extends Model
         return $this->hasMany(AssessmentAttempt::class, 'child_profile_id');
     }
 
+    public function lessonCompletions()
+    {
+        return $this->hasMany(LessonCompletion::class);
+    }
+
+    public function checkIns()
+    {
+        return $this->hasMany(ChildCheckIn::class);
+    }
+
+    public function dailyReports()
+    {
+        return $this->hasMany(DailyReport::class);
+    }
+
+    public function galleryPhotos()
+    {
+        return $this->belongsToMany(GalleryPhoto::class, 'child_gallery_photo');
+    }
+
     // --- Helpers ---
+
+    /**
+     * Lessons finished in the app or on the website. A lesson with a quiz is
+     * finished when the quiz is passed.
+     */
+    public function completedLessonIds(): array
+    {
+        $byQuiz = Assessment::whereIn('id', $this->assessmentAttempts()->where('status', 'passed')->select('assessment_id'))
+            ->pluck('lesson_id');
+
+        return $this->lessonCompletions()->pluck('lesson_id')->merge($byQuiz)->unique()->values()->all();
+    }
 
     public function verifyPin(string $pin): bool
     {
