@@ -57,7 +57,9 @@ class User extends Authenticatable
 
     public function activeSubscription()
     {
-        return $this->hasOne(Subscription::class)->where('status', 'active')->latest();
+        return $this->hasOne(Subscription::class)->where('status', 'active')
+            ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', now()))
+            ->orderByRaw('ends_at is null desc')->orderByDesc('ends_at');
     }
 
     public function payments()

@@ -26,7 +26,7 @@ class SendClassReminders extends Command
 
         $sent = 0;
         foreach ($sessions as $session) {
-            foreach ($session->cohort->enrollments as $enrollment) {
+            foreach ($session->cohort?->enrollments->where('status', '!=', 'dropped') ?? [] as $enrollment) {
                 $child = $enrollment->child;
                 if (! $child || ! $child->parent || ! $child->parent->email) {
                     continue;
@@ -37,7 +37,8 @@ class SendClassReminders extends Command
                         ->send(new ClassReminder($session, $child->name));
                     $sent++;
                 } catch (\Exception $e) {
-                    $this->error("Failed: {$child->parent->email} - {$e->getMessage()}");
+                    report($e);
+                    $this->error("A reminder for class {$session->id} could not be sent.");
                 }
             }
         }

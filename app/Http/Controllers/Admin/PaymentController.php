@@ -60,20 +60,7 @@ class PaymentController extends Controller
         $plan = $planId ? SubscriptionPlan::find($planId) : null;
 
         if ($plan) {
-            $endsAt = match ($plan->interval) {
-                'monthly' => now()->addMonth(),
-                'termly' => now()->addMonths(3),
-                'annual' => now()->addYear(),
-                default => now()->addMonth(),
-            };
-
-            Subscription::create([
-                'user_id' => $payment->user_id,
-                'subscription_plan_id' => $plan->id,
-                'status' => 'active',
-                'starts_at' => now(),
-                'ends_at' => $endsAt,
-            ]);
+            Subscription::start($payment->user_id, $plan);
         }
 
         Notification::create([

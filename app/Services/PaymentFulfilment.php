@@ -36,17 +36,7 @@ class PaymentFulfilment
         }
 
         if ($plan = SubscriptionPlan::find($metadata['plan_id'] ?? null)) {
-            Subscription::create([
-                'user_id' => $payment->user_id,
-                'subscription_plan_id' => $plan->id,
-                'status' => 'active',
-                'starts_at' => now(),
-                'ends_at' => match ($plan->interval) {
-                    'termly' => now()->addMonths(3),
-                    'annual' => now()->addYear(),
-                    default => now()->addMonth(),
-                },
-            ]);
+            Subscription::start($payment->user_id, $plan);
         }
 
         return true;

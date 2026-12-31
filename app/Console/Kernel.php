@@ -12,9 +12,9 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        $schedule->command('subscriptions:process')->daily();
+        $schedule->command('subscriptions:process')->dailyAt('07:00');
         $schedule->command('classes:remind')->dailyAt('06:00');
-        $schedule->command('data:retention-cleanup')->weekly();
+        // data:retention-cleanup is not scheduled: it moves year-old messages and XP out of the app.
     }
 
     /**

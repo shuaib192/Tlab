@@ -2,93 +2,64 @@
 
 namespace App\Console\Commands;
 
-use App\Mail\PaymentConfirmation;
-use App\Models\Payment;
+use App\Mail\ExpiryWarning;
 use App\Models\Subscription;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
+use Throwable;
 
+/**
+ * Ends unpaid plans and reminds parents to renew. It never renews a plan or
+ * records a payment: only a payment confirmed by Paystack or an admin does that.
+ */
 class ProcessSubscriptions extends Command
 {
     protected $signature = 'subscriptions:process';
 
-    protected $description = 'Process subscription renewals, expirations, and trial periods';
+    protected $description = 'End finished subscriptions and remind parents to renew';
 
     public function handle()
     {
-        $this->info('Processing subscriptions...');
-
         $now = now();
 
-        // Expire subscriptions past their end_date
-        $expired = Subscription::where('status', 'active')
-            ->where('ends_at', '<=', $now)
-            ->update(['status' => 'expired']);
+        $expired = Subscription::where('status', 'active')->where('ends_at', '<=', $now)->update(['status' => 'expired']);
         $this->info("Expired {$expired} subscriptions.");
 
-        // Mark subscriptions cancelled 3+ days ago as expired
-        $cancelledExpired = Subscription::where('status', 'cancelled')
+        $cancelled = Subscription::where('status', 'cancelled')
             ->where('cancelled_at', '<=', $now->copy()->subDays(3))
             ->update(['status' => 'expired']);
-        $this->info("Finalised {$cancelledExpired} cancelled subscriptions.");
+        $this->info("Finalised {$cancelled} cancelled subscriptions.");
 
-        // Send expiry warnings for subscriptions ending in 7 days
+        $sent = 0;
         $endingSoon = Subscription::where('status', 'active')
-            ->where('ends_at', '>', $now)
-            ->where('ends_at', '<=', $now->copy()->addDays(7))
-            ->with('user', 'plan')
-            ->get();
+            ->whereBetween('ends_at', [$now, $now->copy()->addDays(7)])
+            ->with('user', 'plan')->get();
 
-        foreach ($endingSoon as $sub) {
+        foreach ($endingSoon as $subscription) {
+            $renewed = Subscription::where('user_id', $subscription->user_id)->where('status', 'active')
+                ->where('ends_at', '>', $subscription->ends_at)->exists();
+            if ($renewed || ! $subscription->user || ! $subscription->plan) {
+                continue;
+            }
+
+            // One reminder in the last week and one on the last day.
+            $stage = $subscription->ends_at->lte($now->copy()->addDay()) ? 'last-day' : 'last-week';
+            $key = "expiry-warning:{$subscription->id}:{$stage}";
+            if (! Cache::add($key, true, $now->copy()->addDays(8))) {
+                continue;
+            }
+
             try {
-                Mail::to($sub->user->email)->send(new \App\Mail\ExpiryWarning($sub));
-            } catch (\Exception $e) {
-                $this->error("Failed to send expiry warning: {$e->getMessage()}");
+                Mail::to($subscription->user->email)->send(new ExpiryWarning($subscription));
+                $sent++;
+            } catch (Throwable $e) {
+                Cache::forget($key);
+                report($e);
+                $this->error("A reminder for subscription {$subscription->id} could not be sent.");
             }
         }
-        $this->info("Sent {$endingSoon->count()} expiry warnings.");
-
-        // Process renewal for payment due subscriptions
-        $dueForRenewal = Subscription::where('status', 'active')
-            ->where('ends_at', '<=', $now->copy()->addDay())
-            ->where('ends_at', '>', $now->copy()->subDay())
-            ->with('user', 'plan')
-            ->get();
-
-        foreach ($dueForRenewal as $sub) {
-            try {
-                $plan = $sub->plan;
-                $endsAt = match ($plan->interval) {
-                    'monthly' => $now->copy()->addMonth(),
-                    'termly' => $now->copy()->addMonths(3),
-                    'annual' => $now->copy()->addYear(),
-                    default => $now->copy()->addMonth(),
-                };
-
-                $newSub = Subscription::create([
-                    'user_id' => $sub->user_id,
-                    'subscription_plan_id' => $plan->id,
-                    'status' => 'active',
-                    'starts_at' => $now,
-                    'ends_at' => $endsAt,
-                ]);
-
-                $payment = Payment::create([
-                    'user_id' => $sub->user_id,
-                    'reference' => 'RENEWAL-'.strtoupper(substr(uniqid(), -8)),
-                    'amount' => $plan->price,
-                    'currency' => 'NGN',
-                    'status' => 'paid',
-                    'description' => "Auto-renewal: {$plan->name}",
-                    'paid_at' => $now,
-                ]);
-
-                Mail::to($sub->user->email)->send(new PaymentConfirmation($payment, $plan));
-            } catch (\Exception $e) {
-                $this->error("Renewal failed for user {$sub->user_id}: {$e->getMessage()}");
-            }
-        }
-        $this->info("Processed {$dueForRenewal->count()} renewals.");
+        $this->info("Sent {$sent} reminders.");
 
         return Command::SUCCESS;
     }

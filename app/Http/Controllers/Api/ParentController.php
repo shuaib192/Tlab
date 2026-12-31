@@ -190,7 +190,8 @@ class ParentController extends Controller
                 ->filter(fn ($e) => $e->course && $e->course->fee > 0)
                 ->map(fn ($e) => ['enrollment_id' => $e->id, 'title' => "{$e->course->title}, {$e->child->name}", 'amount' => (int) $e->course->fee])
                 ->values()->all(),
-            'plan' => $subscription ? ['title' => $subscription->plan?->name, 'ends_at' => optional($subscription->ends_at)->format('Y-m-d')] : null,
+            'plan' => $subscription ? ['title' => $subscription->plan?->name, 'ends_at' => optional($subscription->ends_at)->format('Y-m-d'),
+                'renew_plan_id' => $subscription->canRenew() ? $subscription->subscription_plan_id : null] : null,
             'plans' => SubscriptionPlan::where('is_active', true)->orderBy('sort_order')->get()
                 ->map(fn ($p) => ['id' => $p->id, 'title' => $p->name, 'about' => $p->description, 'amount' => (int) $p->price, 'interval' => $p->interval])->all(),
             'history' => $user->payments()->where('status', 'paid')->latest('paid_at')->take(30)->get()

@@ -47,7 +47,7 @@
             <div class="text-right">
                 <div class="text-xs text-muted font-semibold">Valid until</div>
                 <div class="font-bold text-ink">{{ $activeSubscription->ends_at ? $activeSubscription->ends_at->format('M j, Y') : 'Lifetime' }}</div>
-                <div class="text-xs text-muted mt-1">{{ now()->diffInDays($activeSubscription->ends_at) }} days remaining</div>
+                @if($activeSubscription->ends_at)<div class="text-xs text-muted mt-1">{{ now()->diffInDays($activeSubscription->ends_at) }} days remaining</div>@endif
             </div>
         </div>
     </div>
@@ -95,12 +95,12 @@
                         <div class="font-bold text-sm text-ink">{{ $plan->name }}</div>
                         <div class="text-xs text-muted">&#8358;{{ number_format($plan->price) }}/{{ $plan->interval }} &middot; Up to {{ $plan->max_children }} children</div>
                     </div>
-                    @if($activeSubscription && $activeSubscription->subscription_plan_id === $plan->id)
+                    @if($activeSubscription && $activeSubscription->subscription_plan_id === $plan->id && ! $activeSubscription->canRenew())
                         <span class="text-xs font-bold text-primary bg-primary/10 px-3 py-1.5 rounded-lg">Current</span>
                     @else
                         <a href="{{ route('payment.checkout') }}" class="text-xs font-bold text-primary hover:text-primary/80 transition-colors"
                            onclick="event.preventDefault();document.getElementById('checkout-{{ $plan->id }}').submit();">
-                            Subscribe
+                            {{ $activeSubscription?->subscription_plan_id === $plan->id ? 'Renew' : 'Subscribe' }}
                         </a>
                         <form id="checkout-{{ $plan->id }}" action="{{ route('payment.checkout') }}" method="POST" class="hidden">
                             @csrf
