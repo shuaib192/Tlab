@@ -36,6 +36,7 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'password_is_local' => 'boolean',
         'is_active' => 'boolean',
         'suspended_at' => 'datetime',
         'two_factor_enabled' => 'boolean',
@@ -153,7 +154,10 @@ class User extends Authenticatable
 
     public function revokeAllSessions(): void
     {
-        \DB::table('sessions')->where('user_id', $this->id)->delete();
+        // Only the database driver can look sessions up by user.
+        if (config('session.driver') === 'database') {
+            \DB::table('sessions')->where('user_id', $this->id)->delete();
+        }
         $this->tokens()->delete();
     }
 }

@@ -59,6 +59,12 @@ class EdfricaAuthService
     /** Check the central account server first, then the local account. */
     public function resolveUser(string $email, string $password): ?User
     {
+        // After a reset by SMS only the new password counts, not the one the central server still has.
+        $local = User::where('email', $email)->where('password_is_local', true)->first();
+        if ($local) {
+            return Hash::check($password, $local->password) ? $local : null;
+        }
+
         try {
             $result = $this->login($email, $password);
 

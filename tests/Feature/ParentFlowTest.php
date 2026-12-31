@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Mail\SignupCode;
 use App\Models\ChildProfile;
 use App\Models\User;
 use App\Services\EdfricaAuthService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class ParentFlowTest extends TestCase
@@ -14,6 +16,7 @@ class ParentFlowTest extends TestCase
 
     public function test_parent_can_register()
     {
+        Mail::fake();
         $this->mock(EdfricaAuthService::class, function ($mock) {
             $mock->shouldReceive('register')
                 ->once()
@@ -35,7 +38,11 @@ class ParentFlowTest extends TestCase
             'password_confirmation' => 'password123',
             'terms' => '1',
         ]);
-        $response->assertSessionHasNoErrors();
+        $response->assertSessionHasNoErrors()->assertRedirect(route('register.verify'));
+        $this->assertDatabaseMissing('users', ['email' => 'parent@test.com']);
+
+        $code = Mail::sent(SignupCode::class)->first()->code;
+        $this->post('/signup/verify', ['code' => $code])->assertRedirect(route('parent.dashboard'));
         $this->assertDatabaseHas('users', ['email' => 'parent@test.com']);
     }
 

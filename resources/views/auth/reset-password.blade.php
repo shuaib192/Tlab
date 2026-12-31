@@ -1,56 +1,76 @@
 @extends('layouts.app')
-
 @section('title', 'Reset Password')
 
 @section('content')
-<div class="min-h-screen flex items-center justify-center p-8">
+<div class="min-h-screen flex items-center justify-center px-4" style="background:linear-gradient(135deg,#F0FBFA 0%,#EFF6FF 50%,#F5F3FF 100%)">
+
+    {{-- Back link --}}
+    <a href="{{ route('login') }}" class="fixed top-6 left-6 flex items-center gap-2 text-sm font-bold text-muted hover:text-ink transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Back to Login
+    </a>
+
     <div class="w-full max-w-md">
-        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background:rgba(1,159,152,0.1); border:1px solid rgba(1,159,152,0.3)">
-            <svg class="w-8 h-8 text-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+
+        {{-- Card --}}
+        <div class="bg-white rounded-3xl shadow-xl border border-gray-100 p-10 sm:p-12">
+
+            {{-- Logo --}}
+            <div class="flex justify-center mb-8">
+                <img src="/images/teehive-logo-navy.png" alt="Teehive" class="h-7 w-auto">
+            </div>
+
+            {{-- Icon --}}
+            <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+            </div>
+
+            <h1 class="font-black text-2xl sm:text-3xl text-ink text-center mb-2">Reset your password</h1>
+            <p class="text-muted font-semibold text-sm text-center mb-8 leading-relaxed">
+                Enter the 6-digit code we sent you and choose a new password.
+            </p>
+
+            @if(session('success'))
+                <div class="flash flash-success mb-6">{{ session('success') }}</div>
+            @endif
+            @if($errors->any())
+                <div class="flash flash-error mb-6">@foreach($errors->all() as $e)<p>{{ $e }}</p>@endforeach</div>
+            @endif
+
+            <form method="POST" action="{{ route('password.update') }}" class="space-y-5">
+                @csrf
+                <div>
+                    <label for="contact" class="form-label">Email Address{{ $smsEnabled ? ' or Phone Number' : '' }}</label>
+                    <input id="contact" type="{{ $smsEnabled ? 'text' : 'email' }}" name="contact" value="{{ session('reset_contact', old('contact')) }}" required
+                           class="form-input" placeholder="parent@email.com{{ $smsEnabled ? ' or 0803 123 4567' : '' }}">
+                </div>
+
+                <div>
+                    <label for="code" class="form-label">6-Digit Code</label>
+                    <input id="code" type="text" name="code" inputmode="numeric" maxlength="6" required
+                           autocomplete="one-time-code" class="form-input text-center text-2xl font-black" style="letter-spacing:0.5em">
+                </div>
+                <div>
+                    <label for="password" class="form-label">New Password</label>
+                    <input id="password" type="password" name="password" required autocomplete="new-password"
+                           class="form-input" placeholder="At least 8 characters">
+                </div>
+                <div>
+                    <label for="password_confirmation" class="form-label">Confirm New Password</label>
+                    <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
+                           class="form-input" placeholder="Repeat your password">
+                </div>
+
+                <button type="submit" class="btn-submit">Set New Password</button>
+            </form>
+
+            <p class="text-center text-muted font-semibold text-sm mt-6">
+                No code?
+                <a href="{{ route('password.request') }}" class="text-primary font-black hover:underline">Ask for a new one</a>
+            </p>
         </div>
-
-        <h2 class="font-display text-3xl font-bold mb-2">Reset your password</h2>
-        <p class="text-cream/50 mb-8">Enter the 6-digit code sent to your email and choose a new password.</p>
-
-        @if(session('success')) <div class="flash flash-success">{{ session('success') }}</div> @endif
-        @if($errors->any()) <div class="flash flash-error">@foreach($errors->all() as $e)<p>{{ $e }}</p>@endforeach</div> @endif
-
-        <form method="POST" action="{{ route('password.update') }}" class="space-y-5">
-            @csrf
-            <div>
-                <label class="block text-sm font-bold mb-2 text-cream/70">Email Address</label>
-                <input type="email" name="email" value="{{ session('reset_email', old('email')) }}" required
-                       class="w-full px-4 py-4 rounded-xl bg-white/5 border border-white/10 text-cream placeholder-cream/30
-                              focus:outline-none focus:border-mint transition-all"
-                       placeholder="parent@email.com">
-            </div>
-            <div>
-                <label class="block text-sm font-bold mb-2 text-cream/70">6-Digit Reset Code</label>
-                <input type="text" name="code" maxlength="6" required
-                       class="w-full px-4 py-4 rounded-xl bg-white/5 border border-white/10 text-cream placeholder-cream/30
-                              focus:outline-none focus:border-mint focus:bg-mint/5 transition-all text-center text-2xl font-display tracking-[0.5em]"
-                       placeholder="——————">
-            </div>
-            <div>
-                <label class="block text-sm font-bold mb-2 text-cream/70">New Password</label>
-                <input type="password" name="password" required
-                       class="w-full px-4 py-4 rounded-xl bg-white/5 border border-white/10 text-cream placeholder-cream/30
-                              focus:outline-none focus:border-mint focus:bg-mint/5 transition-all"
-                       placeholder="Minimum 8 characters">
-            </div>
-            <div>
-                <label class="block text-sm font-bold mb-2 text-cream/70">Confirm New Password</label>
-                <input type="password" name="password_confirmation" required
-                       class="w-full px-4 py-4 rounded-xl bg-white/5 border border-white/10 text-cream placeholder-cream/30
-                              focus:outline-none focus:border-mint focus:bg-mint/5 transition-all"
-                       placeholder="Re-enter password">
-            </div>
-            <button type="submit"
-                    class="w-full py-4 rounded-xl font-bold text-white text-lg transition-all hover:scale-[1.02] active:scale-95"
-                    style="background:linear-gradient(135deg,#4E9966,#2a6e44); box-shadow:0 8px 32px rgba(1,159,152,0.3)">
-                Set New Password
-            </button>
-        </form>
     </div>
 </div>
 @endsection

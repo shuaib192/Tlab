@@ -37,6 +37,25 @@ return [
         'client_secret' => env('EDFRICA_CLIENT_SECRET'),
     ],
 
+    /*
+    | Text messages for sign-up and password reset codes. SMS_DRIVER is termii,
+    | twilio or log (testing only). While it is empty, only email is offered.
+    */
+    'sms' => [
+        'driver' => env('SMS_DRIVER'),
+        'daily_limit' => env('SMS_DAILY_LIMIT', 200),
+        'termii' => [
+            'url' => env('TERMII_BASE_URL'),
+            'key' => env('TERMII_API_KEY'),
+            'sender' => env('TERMII_SENDER_ID'),
+        ],
+        'twilio' => [
+            'sid' => env('TWILIO_ACCOUNT_SID'),
+            'token' => env('TWILIO_AUTH_TOKEN'),
+            'from' => env('TWILIO_FROM'),
+        ],
+    ],
+
     'paystack' => [
         'key' => env('PAYSTACK_PUBLIC_KEY'),
         'secret' => env('PAYSTACK_SECRET_KEY'),

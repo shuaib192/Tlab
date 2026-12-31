@@ -29,7 +29,7 @@
 
             <h1 class="font-black text-2xl sm:text-3xl text-ink text-center mb-2">Forgot your password?</h1>
             <p class="text-muted font-semibold text-sm text-center mb-8 leading-relaxed">
-                No worries. Enter your email and we'll send you a 6-digit code to reset it.
+                No worries. Enter your email{{ $smsEnabled ? ' or phone number' : '' }} and we'll send you a 6-digit code to reset it.
             </p>
 
             @if(session('status'))
@@ -42,9 +42,9 @@
             <form method="POST" action="{{ route('password.email') }}" class="space-y-5">
                 @csrf
                 <div>
-                    <label class="form-label">Email Address</label>
-                    <input type="email" name="email" value="{{ old('email') }}" required
-                           class="form-input" placeholder="parent@email.com" autofocus>
+                    <label for="contact" class="form-label">Email Address{{ $smsEnabled ? ' or Phone Number' : '' }}</label>
+                    <input id="contact" type="{{ $smsEnabled ? 'text' : 'email' }}" name="contact" value="{{ old('contact') }}" required
+                           class="form-input" placeholder="parent@email.com{{ $smsEnabled ? ' or 0803 123 4567' : '' }}" autofocus>
                 </div>
 
                 <button type="submit" class="btn-submit">
@@ -52,6 +52,10 @@
                     <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                 </button>
             </form>
+
+            @if($smsEnabled)
+                <p class="text-center text-muted font-semibold text-xs mt-4">Phone reset works only if you confirmed your number by SMS when you signed up. Otherwise, use your email.</p>
+            @endif
 
             <p class="text-center text-muted font-semibold text-sm mt-6">
                 Remembered it?

@@ -111,6 +111,26 @@
                             class="form-input" placeholder="parent@email.com">
                     </div>
                     <div>
+                        <label for="reg_phone" class="form-label">Phone Number{{ $smsEnabled ? '' : ' (optional)' }}</label>
+                        <input id="reg_phone" type="tel" name="phone" value="{{ old('phone') }}" autocomplete="tel"
+                            class="form-input" placeholder="0803 123 4567">
+                    </div>
+                    @if($smsEnabled)
+                        <fieldset>
+                            <legend class="form-label">Send my sign-up code by</legend>
+                            <div class="flex items-center gap-6">
+                                @foreach(['sms' => 'SMS', 'email' => 'Email'] as $value => $label)
+                                    <label class="flex items-center gap-2 text-sm font-semibold text-ink">
+                                        <input type="radio" name="send_by" value="{{ $value }}" class="w-4 h-4 accent-primary"
+                                            @checked(old('send_by', 'sms') === $value)>
+                                        {{ $label }}
+                                    </label>
+                                @endforeach
+                            </div>
+                            <p class="text-xs font-semibold text-muted mt-2">Choose SMS if you want to reset your password by phone later.</p>
+                        </fieldset>
+                    @endif
+                    <div>
                         <label for="reg_pass" class="form-label">Password</label>
                         <input id="reg_pass" type="password" name="password" required class="form-input"
                             placeholder="At least 8 characters">

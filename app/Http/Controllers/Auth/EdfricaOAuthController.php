@@ -82,15 +82,16 @@ class EdfricaOAuthController extends Controller
         $edfrica = $userResponse->json();
 
         // Create or update local user record
-        $user = User::updateOrCreate(
-            ['edfrica_id' => $edfrica['id']],
-            [
-                'name' => $edfrica['name'],
-                'email' => $edfrica['email'],
-                'role' => $edfrica['role'] ?? 'parent',
-                'password' => bcrypt(Str::random(32)), // SSO users don't use local passwords
-            ]
-        );
+        $user = User::firstOrNew(['edfrica_id' => $edfrica['id']]);
+        $user->fill([
+            'name' => $edfrica['name'],
+            'email' => $edfrica['email'],
+            'role' => $edfrica['role'] ?? 'parent',
+        ]);
+        if (! $user->exists) {
+            $user->password = bcrypt(Str::random(32)); // SSO users don't use local passwords
+        }
+        $user->save();
 
         Auth::login($user, true);
 

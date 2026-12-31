@@ -45,10 +45,13 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:login');
     Route::get('/signup', [RegisterController::class, 'showRegisterForm'])->name('register');
     Route::post('/signup', [RegisterController::class, 'register'])->middleware('throttle:register');
+    Route::get('/signup/verify', [RegisterController::class, 'showVerifyForm'])->name('register.verify');
+    Route::post('/signup/verify', [RegisterController::class, 'verify'])->middleware('throttle:codes');
+    Route::post('/signup/resend', [RegisterController::class, 'resend'])->name('register.resend')->middleware('throttle:codes');
     Route::get('/forgot-password', [PasswordController::class, 'showForgotForm'])->name('password.request');
-    Route::post('/forgot-password', [PasswordController::class, 'sendResetCode'])->name('password.email');
+    Route::post('/forgot-password', [PasswordController::class, 'sendResetCode'])->name('password.email')->middleware('throttle:codes');
     Route::get('/reset-password', [PasswordController::class, 'showResetForm'])->name('password.reset');
-    Route::post('/reset-password', [PasswordController::class, 'reset'])->name('password.update');
+    Route::post('/reset-password', [PasswordController::class, 'reset'])->name('password.update')->middleware('throttle:codes');
 });
 
 // --- Logout ---
