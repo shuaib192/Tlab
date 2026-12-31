@@ -79,7 +79,7 @@ class PaymentController extends Controller
         // because the parent is not signed in to the website there.
         $payment = Payment::where('reference', (string) $request->reference)->first();
         if (($payment->metadata['source'] ?? null) === 'app') {
-            return response()->view('payment-result', ['paid' => $payment->status === 'paid']);
+            return response()->view('payment-result', ['paid' => $payment->status === 'paid', 'web' => ! empty($payment->metadata['web'])]);
         }
 
         return $response;

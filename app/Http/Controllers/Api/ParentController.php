@@ -92,6 +92,7 @@ class ParentController extends Controller
     {
         $data = $request->validate([
             'plan_id' => 'required_without:enrollment_id|integer', 'enrollment_id' => 'required_without:plan_id|integer',
+            'web' => 'boolean',
         ]);
         $user = $request->user();
 
@@ -110,6 +111,7 @@ class ParentController extends Controller
             $metadata = ['plan_id' => $plan->id, 'plan_name' => $plan->name];
         }
         $metadata['source'] = 'app';
+        $metadata['web'] = $request->boolean('web'); // the iPhone version, which pays in the same tab
         $reference = 'TEEHIVE-APP-'.strtoupper(Str::random(12));
 
         try {

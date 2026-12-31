@@ -262,12 +262,14 @@ class AppApiTest extends TestCase
         $hook(hash_hmac('sha512', $body, 'test-key'))->assertOk();
 
         Paystack::shouldReceive('getPaymentData')->andReturn(['data' => $data]);
-        $this->get("/payment/callback?trxref={$payment->reference}&reference={$payment->reference}")->assertOk()->assertSee('Payment received');
+        $this->get("/payment/callback?trxref={$payment->reference}&reference={$payment->reference}")->assertOk()->assertSee('Payment received')->assertDontSee('Back to Teehive');
         $this->assertSame('paid', $payment->fresh()->status);
         $this->assertSame(1, Subscription::count());
 
         $due = $this->child->enrollments()->first();
-        $this->as($this->parent)->postJson('/api/v1/parent/checkout', ['enrollment_id' => $due->id])->assertOk();
+        $this->as($this->parent)->postJson('/api/v1/parent/checkout', ['enrollment_id' => $due->id, 'web' => true])->assertOk();
+        $reference = Payment::latest('id')->first()->reference;
+        $this->get("/payment/callback?trxref={$reference}&reference={$reference}")->assertOk()->assertSee('Back to Teehive');
         $this->as(User::factory()->create(['role' => 'parent']))->postJson('/api/v1/parent/checkout', ['enrollment_id' => $due->id])->assertNotFound();
     }
 }
